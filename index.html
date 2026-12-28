@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seyrekte ne yenir?</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Seyrekte ne yenir?</h1>
+        <p class="subtitle">Yemek ve kahve&amp;tatlı mekanları için lezzet, ortam ve ders rehberi</p>
+      </div>
+      <div id="authArea" class="auth-area"></div>
+    </div>
+
+    <nav class="site-nav container" aria-label="Ana menü">
+      <button type="button" class="tab-btn active" data-tab="rehber">Rehber</button>
+      <button type="button" class="tab-btn" data-tab="oner">Mekan Öner</button>
+      <button type="button" class="tab-btn hidden" id="adminTabBtn" data-tab="admin">Admin Paneli</button>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- REHBER -->
+    <section id="view-rehber" class="view">
+      <div class="filters-panel">
+        <div class="filter-row">
+          <input
+            type="search"
+            id="searchInput"
+            class="input search-input"
+            placeholder="Mekan adı veya konum ara..."
+            aria-label="Mekan ara"
+          />
+
+          <div class="chip-group" role="group" aria-label="Kategoriler">
+            <button type="button" class="chip cat-chip active" data-cat="hepsi">Hepsi</button>
+            <button type="button" class="chip cat-chip" data-cat="yemek">Yemek</button>
+            <button type="button" class="chip cat-chip" data-cat="kahve_tatli">Kahve &amp; Tatlı</button>
+          </div>
+
+          <select id="priceFilter" class="select" aria-label="Fiyat aralığı">
+            <option value="hepsi">Tüm fiyatlar</option>
+            <option value="1">₺ (Uygun)</option>
+            <option value="2">₺₺ (Orta)</option>
+            <option value="3">₺₺₺ (Yüksek)</option>
+          </select>
+
+          <button type="button" id="favOnlyBtn" class="chip fav-filter-btn">
+            ♥ Favorilerim
+          </button>
+        </div>
+
+        <div id="tagFilterWrap" class="tag-filter-row" aria-label="Ortam etiketleri"></div>
+      </div>
+
+      <div class="section-head">
+        <h2>Yayındaki Mekanlar</h2>
+        <span id="publishedCount" class="count-badge">0</span>
+      </div>
+      <div id="publishedGrid" class="venue-grid"></div>
+
+      <div class="section-head upcoming-head">
+        <h2>Yakında İncelenecekler</h2>
+        <span id="upcomingCount" class="count-badge">0</span>
+      </div>
+      <p class="section-note">
+        Üyelerin önerdiği mekanlar doğrudan burada listelenir. Editör ziyareti sonrası puanlanıp yayına alınır.
+      </p>
+      <div id="upcomingGrid" class="venue-grid"></div>
+    </section>
+
+    <!-- MEKAN ONER -->
+    <section id="view-oner" class="view hidden">
+      <div class="panel narrow-panel">
+        <h2>Yeni Mekan Öner</h2>
+        <p class="section-note">
+          Önerdiğin mekan anında <strong>Yakında İncelenecekler</strong> bölümüne eklenir ve verdiğin ilk puanlar kayıt altına alınır.
+        </p>
+
+        <div id="suggestGuestGate" class="gate-box hidden">
+          <p><strong>Misafir ziyaretçiler mekan öneremez.</strong></p>
+          <p class="muted">Öneri göndermek, puan vermek ve etiket seçmek için giriş yap veya hesap oluştur.</p>
+          <button type="button" class="btn btn-primary" id="gateLoginBtn">Giriş Yap / Kayıt Ol</button>
+        </div>
+
+        <form id="suggestForm" class="stack-form">
+          <div class="field">
+            <label for="sugName">Mekan Adı</label>
+            <input type="text" id="sugName" class="input" required maxlength="80" placeholder="Örn. Örnek Fırın &amp; Kahve" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="sugCategory">Kategori</label>
+              <select id="sugCategory" class="select" required>
+                <option value="yemek">Yemek</option>
+                <option value="kahve_tatli">Kahve &amp; Tatlı</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="sugPrice">Fiyat Bandı</label>
+              <select id="sugPrice" class="select" required>
+                <option value="1">₺ (Uygun)</option>
+                <option value="2" selected>₺₺ (Orta)</option>
+                <option value="3">₺₺₺ (Yüksek)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sugLocation">Konum / Tarif Notu</label>
+            <input type="text" id="sugLocation" class="input" maxlength="100" placeholder="Örn. Kampüs yolu üzeri" />
+          </div>
+
+          <div class="score-inputs-grid">
+            <div class="field">
+              <label for="sugLezzet">Lezzet Puanı: <output id="sugLezzetOut" class="score-val">4</output>/5</label>
+              <input type="range" id="sugLezzet" min="1" max="5" step="1" value="4" />
+            </div>
+            <div class="field">
+              <label for="sugOrtam">Ortam Puanı: <output id="sugOrtamOut" class="score-val">4</output>/5</label>
+              <input type="range" id="sugOrtam" min="1" max="5" step="1" value="4" />
+            </div>
+            <div class="field">
+              <label for="sugDers">Ders Çalışma: <output id="sugDersOut" class="score-val">3</output>/5</label>
+              <input type="range" id="sugDers" min="1" max="5" step="1" value="3" />
+            </div>
+          </div>
+
+          <fieldset class="field fieldset-clean">
+            <legend>Özellik Etiketleri</legend>
+            <div id="sugTagsWrap" class="checkbox-grid"></div>
+          </fieldset>
+
+          <div class="field">
+            <label for="sugNote">Kısa Yorum / İpucu (isteğe bağlı)</label>
+            <textarea id="sugNote" class="textarea" rows="3" maxlength="500" placeholder="Priz durumu, kahve/yemek tavsiyesi veya gürültü seviyesi..."></textarea>
+          </div>
+
+          <p id="sugError" class="form-error hidden"></p>
+
+          <button type="submit" class="btn btn-primary">Mekanı Öner ve Listeye Ekle</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ADMIN PANELI -->
+    <section id="view-admin" class="view hidden">
+      <div class="admin-header">
+        <div>
+          <h2>Admin Paneli</h2>
+          <p class="section-note">Yorum onayları, şikayetler ve mekan durum yönetimi</p>
+        </div>
+        <div class="admin-actions">
+          <button type="button" id="adminExportBtn" class="btn btn-secondary btn-sm">JSON İndir</button>
+          <button type="button" id="adminResetBtn" class="btn btn-danger btn-sm">Demo Veriyi Sıfırla</button>
+        </div>
+      </div>
+
+      <div id="adminStats" class="stats-grid"></div>
+
+      <div class="panel">
+        <h3>Onay Bekleyen Yorumlar</h3>
+        <div id="adminPendingReviews" class="admin-list"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Şikayet Kuyruğu</h3>
+        <div id="adminReportsList" class="admin-list"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Mekanlar (Durum &amp; Editör Puanları)</h3>
+        <div id="adminVenuesList" class="admin-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MEKAN DETAY & YORUM MODALI -->
+  <div id="venueModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="venueModalTitle">
+    <div class="modal-backdrop" data-close-modal="venueModal"></div>
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" data-close-modal="venueModal" aria-label="Kapat">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- GIRIS / KAYIT MODALI -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-backdrop" data-close-modal="authModal"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Kapat">×</button>
+      <h2 id="authModalTitle" class="modal-title">Hesabına Giriş Yap</h2>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" data-auth-mode="login">Giriş Yap</button>
+        <button type="button" class="auth-tab-btn" data-auth-mode="register">Kayıt Ol</button>
+      </div>
+
+      <form id="loginForm" class="stack-form">
+        <div class="field">
+          <label for="loginEmail">E-posta</label>
+          <input type="email" id="loginEmail" class="input" required placeholder="ornek@posta.com" />
+        </div>
+        <div class="field">
+          <label for="loginPass">Şifre</label>
+          <input type="password" id="loginPass" class="input" required placeholder="••••••" />
+        </div>
+        <p id="loginError" class="form-error hidden"></p>
+        <button type="submit" class="btn btn-primary">Giriş Yap</button>
+
+        <div class="demo-login-box">
+          <p class="muted small">Hızlı demo geçişi (yalnızca yerel test için):</p>
+          <div class="btn-row">
+            <button type="button" id="demoAdminBtn" class="btn btn-secondary btn-sm">Admin (admin@seyrek.test)</button>
+            <button type="button" id="demoUserBtn" class="btn btn-secondary btn-sm">Üye (ayse@seyrek.test)</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="registerForm" class="stack-form hidden">
+        <div class="field">
+          <label for="regName">Kullanıcı Adı</label>
+          <input type="text" id="regName" class="input" required minlength="2" maxlength="40" placeholder="Örn. Deniz" />
+        </div>
+        <div class="field">
+          <label for="regEmail">E-posta</label>
+          <input type="email" id="regEmail" class="input" required placeholder="ornek@posta.com" />
+        </div>
+        <div class="field">
+          <label for="regPass">Şifre (en az 6 karakter)</label>
+          <input type="password" id="regPass" class="input" required minlength="6" placeholder="••••••" />
+        </div>
+        <p id="regError" class="form-error hidden"></p>
+        <button type="submit" class="btn btn-primary">Hesap Oluştur</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. YORUM UYARI MODALI -->
+  <div id="dupReviewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dupModalTitle">
+    <div class="modal-backdrop" data-close-modal="dupReviewModal"></div>
+    <div class="modal-dialog modal-sm">
+      <h2 id="dupModalTitle" class="modal-title">Mevcut Yorumun Bulundu</h2>
+      <p class="dup-warning-text">
+        Bu yorumu yaparsanız ilk yorumunuz silinecektir. Dilerseniz yorumunuzu güncelleyebilirsiniz.
+      </p>
+      <p class="muted small">
+        Güncelleme seçilirse yorumun aldığı beğeniler korunur; silip yeni gönderirsen sıfırlanır.
+      </p>
+      <div class="stack-actions">
+        <button type="button" id="dupUpdateBtn" class="btn btn-primary">İlk Yorumu Bu Bilgilerle Güncelle</button>
+        <button type="button" id="dupReplaceBtn" class="btn btn-danger">İlk Yorumu Sil ve Yeni Gönder</button>
+        <button type="button" id="dupCancelBtn" class="btn btn-secondary">Vazgeç</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIKAYET MODALI -->
+  <div id="reportModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-backdrop" data-close-modal="reportModal"></div>
+    <div class="modal-dialog modal-sm">
+      <button type="button" class="modal-close" data-close-modal="reportModal" aria-label="Kapat">×</button>
+      <h2 id="reportModalTitle" class="modal-title">Yorumu Şikayet Et</h2>
+      <form id="reportForm" class="stack-form">
+        <div class="field">
+          <label for="reportReason">Şikayet Nedeni</label>
+          <textarea id="reportReason" class="textarea" rows="3" required minlength="5" maxlength="300" placeholder="Hakaret, spam, reklam vb."></textarea>
+        </div>
+        <p id="reportError" class="form-error hidden"></p>
+        <button type="submit" class="btn btn-danger">Şikayeti Gönder</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

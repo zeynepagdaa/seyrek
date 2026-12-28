@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seyrekte ne yenir? — Kafe ve Yemek Rehberi</title>
+
+  <!-- Google Fonts: Başlıklar için Playfair Display, gövde metinleri için Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF7F2',
+            cream: '#F3EDE3',
+            card: '#FFFFFF',
+            charcoal: '#22201E',
+            warmgray: '#6E655D',
+            softline: '#E6DDD0',
+            terracotta: '#C85A32',
+            'terracotta-dark': '#AA4825',
+            sage: '#4D6B57',
+            'sage-light': '#ECF2EE',
+            'amber-tint': '#FBF1EA',
+            'rose-tint': '#FAF0EE'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF7F2;
+      color: #22201E;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #FAF7F2;
+      color: #22201E;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Range slider özelleştirme */
+    input[type="range"].editorial-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E6DDD0;
+      outline: none;
+    }
+    input[type="range"].editorial-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #C85A32;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(34, 32, 30, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"].editorial-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #C85A32;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(34, 32, 30, 0.25);
+      cursor: pointer;
+    }
+
+    *:focus-visible {
+      outline: 2px solid #C85A32;
+      outline-offset: 2px;
+    }
+
+    /* Kategori kapak dokuları */
+    .cover-coffee {
+      background-color: #F3EDE3;
+      background-image: radial-gradient(rgba(200, 90, 50, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .cover-food {
+      background-color: #F5EAE1;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 10px,
+        rgba(200, 90, 50, 0.08) 10px,
+        rgba(200, 90, 50, 0.08) 11px
+      );
+    }
+    .cover-dessert {
+      background-color: #ECF2EE;
+      background-image: radial-gradient(rgba(77, 107, 87, 0.15) 1.2px, transparent 1.2px);
+      background-size: 14px 14px;
+    }
+
+    /* Animasyonlar */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes drawerIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .animate-fade-in { animation: fadeIn 0.2s ease-out; }
+    .animate-slide-up { animation: slideUp 0.24s ease-out; }
+    .animate-drawer { animation: drawerIn 0.25s ease-out; }
+    .animate-toast { animation: toastIn 0.2s ease-out; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== ÜST BAR (YAPIŞKAN) ==================== -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-softline">
+    <!-- Sağ üst / üst şerit: Misafir uyarısı veya aktif kullanıcı -->
+    <div class="bg-cream border-b border-softline/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-end gap-3 text-xs">
+        <div id="auth-status-bar" class="flex flex-wrap items-center justify-end gap-2 sm:gap-3 w-full sm:w-auto">
+          <!-- JS ile doldurulacak (Misafir uyarısı veya Kullanıcı/Admin rozeti + Çıkış Yap) -->
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Logo -->
+        <button
+          type="button"
+          id="btn-logo"
+          class="flex items-center gap-2.5 text-left group shrink-0 rounded-lg py-1"
+          aria-label="Seyrekte ne yenir? Ana sayfa"
+        >
+          <span class="w-9 h-9 rounded-xl bg-terracotta text-white flex items-center justify-center shadow-sm group-hover:bg-terracotta-dark transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+              <path d="M6 2v3" />
+              <path d="M10 2v3" />
+              <path d="M14 2v3" />
+            </svg>
+          </span>
+          <span class="font-editorial text-lg sm:text-xl font-semibold tracking-tight text-charcoal leading-none">
+            Seyrekte ne yenir?
+          </span>
+        </button>
+
+        <!-- Ana Menü -->
+        <nav class="flex items-center gap-1 sm:gap-2" aria-label="Ana menü">
+          <button
+            type="button"
+            data-nav="rehber"
+            class="nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-colors"
+          >
+            Rehber
+          </button>
+          <button
+            type="button"
+            data-nav="oner"
+            class="nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-colors"
+          >
+            Mekan Öner
+          </button>
+          <!-- Yalnızca role === 'admin' için görünür -->
+          <button
+            type="button"
+            id="nav-admin-btn"
+            data-nav="admin"
+            class="hidden nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-colors items-center gap-1.5"
+          >
+            <span class="hidden sm:inline">Admin Paneli</span>
+            <span class="sm:hidden">Admin</span>
+            <span
+              id="admin-nav-badge"
+              class="hidden inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-terracotta text-white"
+              title="Bekleyen yorum, açık şikayet ve öneri sayısı"
+            >0</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ANA İÇERİK ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== 1. REHBER GÖRÜNÜMÜ (İLK AÇILIŞ) ==================== -->
+    <section id="view-rehber" class="space-y-6">
+      <!-- Başlık -->
+      <div class="space-y-2.5 max-w-3xl">
+        <h1 class="font-editorial text-2xl sm:text-4xl font-semibold text-charcoal tracking-tight leading-tight">
+          Seyrek'te kahve, yemek ve ders çalışacak yerler rehberi.
+        </h1>
+        <p class="text-sm sm:text-base text-warmgray leading-relaxed">
+          Mekanları <strong class="text-charcoal font-medium">lezzet</strong>, <strong class="text-charcoal font-medium">ortam</strong> ve <strong class="text-charcoal font-medium">ders çalışmaya uygunluk</strong> kriterleriyle ayrı ayrı puanlıyoruz. Kayıt olmadan özgürce gezebilir, yorum ve puan için giriş yapabilirsin.
+        </p>
+      </div>
+
+      <!-- Arama & Filtre Kartı -->
+      <div class="bg-card border border-softline rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <!-- Arama -->
+          <div class="md:col-span-6 relative">
+            <label for="search-input" class="sr-only">Mekan ara</label>
+            <svg class="w-4 h-4 text-warmgray absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Mekan adı, konum notu veya yorumlarda ara..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-softline bg-paper/70 text-sm text-charcoal placeholder:text-warmgray/80 focus:bg-white focus:border-terracotta transition-colors"
+            />
+          </div>
+
+          <!-- Sıralama -->
+          <div class="md:col-span-3">
+            <label for="sort-select" class="sr-only">Sıralama</label>
+            <select
+              id="sort-select"
+              class="w-full px-3 py-2.5 rounded-xl border border-softline bg-paper/70 text-sm text-charcoal focus:bg-white focus:border-terracotta transition-colors"
+            >
+              <option value="newest">Sırala: En yeni</option>
+              <option value="ders">Ders çalışmaya göre</option>
+              <option value="lezzet">Lezzete göre</option>
+              <option value="ortam">Ortama göre</option>
+            </select>
+          </div>
+
+          <!-- Fiyat -->
+          <div class="md:col-span-3 flex items-center gap-1 bg-cream/70 p-1 rounded-xl border border-softline" role="group" aria-label="Fiyat filtresi">
+            <button type="button" data-price="Tümü" class="price-btn flex-1 py-1.5 rounded-lg text-xs font-medium transition-colors">Tümü</button>
+            <button type="button" data-price="₺" class="price-btn flex-1 py-1.5 rounded-lg text-xs font-medium transition-colors">₺</button>
+            <button type="button" data-price="₺₺" class="price-btn flex-1 py-1.5 rounded-lg text-xs font-medium transition-colors">₺₺</button>
+            <button type="button" data-price="₺₺₺" class="price-btn flex-1 py-1.5 rounded-lg text-xs font-medium transition-colors">₺₺₺</button>
+          </div>
+        </div>
+
+        <!-- Kategori Sekmeleri -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-softline/70">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" role="tablist" aria-label="Kategori filtresi">
+            <button type="button" data-cat="Tümü" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium border transition-colors whitespace-nowrap">Tümü</button>
+            <button type="button" data-cat="Kahve" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium border transition-colors whitespace-nowrap">Kahve</button>
+            <button type="button" data-cat="Yemek" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium border transition-colors whitespace-nowrap">Yemek</button>
+            <button type="button" data-cat="Tatlı" class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium border transition-colors whitespace-nowrap">Tatlı</button>
+          </div>
+          <button
+            type="button"
+            id="btn-clear-filters"
+            class="hidden text-xs font-medium text-terracotta hover:text-terracotta-dark underline underline-offset-4"
+          >
+            Filtreleri temizle
+          </button>
+        </div>
+
+        <!-- Çoklu Etiket Filtreleri -->
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+          <span class="text-xs font-medium text-warmgray mr-1">Çalışma &amp; ortam:</span>
+          <div id="tag-filters-container" class="flex flex-wrap items-center gap-1.5">
+            <!-- JS ile doldurulacak -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Yayındaki Mekanlar -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-editorial text-xl sm:text-2xl font-semibold text-charcoal">Yayındaki Mekanlar</h2>
+          <span id="published-count-label" class="text-xs font-medium text-warmgray"></span>
+        </div>
+
+        <div id="places-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- JS ile doldurulacak -->
+        </div>
+
+        <div id="places-empty" class="hidden bg-card border border-softline rounded-2xl p-8 text-center space-y-3">
+          <p class="font-editorial text-lg text-charcoal">Bu filtrelere uyan mekan bulunamadı.</p>
+          <p class="text-sm text-warmgray">Arama kelimesini değiştirebilir veya filtreleri temizleyebilirsin.</p>
+          <button
+            type="button"
+            id="btn-empty-clear"
+            class="inline-flex items-center px-4 py-2 rounded-xl bg-terracotta text-white text-sm font-medium hover:bg-terracotta-dark transition-colors"
+          >
+            Filtreleri temizle
+          </button>
+        </div>
+      </div>
+
+      <!-- Yakında İncelenecekler (Taslaklar) -->
+      <div class="pt-6 border-t border-softline space-y-3">
+        <div>
+          <h2 class="font-editorial text-xl font-semibold text-charcoal">Yakında İncelenecekler</h2>
+          <p class="text-xs sm:text-sm text-warmgray">Listeye alınmış ancak henüz puanlanmamış taslak mekanlar.</p>
+        </div>
+        <div id="drafts-preview-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- JS ile doldurulacak -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MEKAN ÖNER GÖRÜNÜMÜ ==================== -->
+    <section id="view-oner" class="hidden max-w-2xl mx-auto space-y-6">
+      <div class="space-y-2">
+        <h1 class="font-editorial text-2xl sm:text-3xl font-semibold text-charcoal">Mekan Öner</h1>
+        <p class="text-sm sm:text-base text-warmgray">
+          Seyrek'te gidip puanlamamızı istediğin bir kafe, yemek ya da tatlı mekanı varsa buradan önerebilirsin. Önerin doğrudan yönetici onay listesine düşer.
+        </p>
+      </div>
+
+      <form id="form-suggest-page" class="bg-card border border-softline rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label for="sug-name" class="block text-xs font-semibold text-charcoal mb-1.5">Mekan Adı *</label>
+            <input
+              id="sug-name"
+              type="text"
+              required
+              maxlength="80"
+              placeholder="Örn. Kampüs Çıkışı Fırın"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta"
+            />
+          </div>
+
+          <div>
+            <label for="sug-cat" class="block text-xs font-semibold text-charcoal mb-1.5">Kategori</label>
+            <select
+              id="sug-cat"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta"
+            >
+              <option value="Kahve">Kahve</option>
+              <option value="Yemek">Yemek</option>
+              <option value="Tatlı">Tatlı</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sug-loc" class="block text-xs font-semibold text-charcoal mb-1.5">Konum Notu</label>
+            <input
+              id="sug-loc"
+              type="text"
+              maxlength="80"
+              placeholder="Örn. Ana cadde, durak yanı"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="sug-reason" class="block text-xs font-semibold text-charcoal mb-1.5">Öneri Sebebi *</label>
+          <textarea
+            id="sug-reason"
+            rows="4"
+            required
+            maxlength="400"
+            placeholder="Nesi güzel, ders çalışmaya veya yemeğe uygun mu?"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta resize-none"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            data-nav="rehber"
+            class="px-4 py-2.5 rounded-xl border border-softline text-sm font-medium text-warmgray hover:text-charcoal"
+          >
+            Rehbere Dön
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition-colors shadow-sm"
+          >
+            Öneriyi Gönder
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== 3. ADMIN PANELİ (SADECE ADMIN) ==================== -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sage-light text-sage text-xs font-semibold mb-2">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Yalnızca Admin Erişimi
+          </div>
+          <h1 class="font-editorial text-2xl sm:text-3xl font-semibold text-charcoal tracking-tight">Admin Moderasyon Paneli</h1>
+        </div>
+        <button
+          type="button"
+          id="btn-new-place"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition-colors shadow-sm shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Yeni Mekan Ekle
+        </button>
+      </div>
+
+      <!-- Kısa açıklayıcı not -->
+      <div class="flex items-start gap-2.5 px-4 py-3 rounded-xl bg-amber-tint border border-terracotta/25 text-xs sm:text-sm text-charcoal">
+        <svg class="w-4 h-4 text-terracotta shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <p>Bu paneldeki işlemler gerçek sürümde veritabanına (ör. Supabase/PostgreSQL) API isteği atar; günlük moderasyon için koda dönmek gerekmez.</p>
+      </div>
+
+      <!-- Özet Kartları -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-card border border-softline rounded-2xl p-4">
+          <p class="text-xs font-medium text-warmgray">Onay Bekleyen Yorum</p>
+          <p id="stat-pending-reviews" class="font-editorial text-3xl font-semibold text-terracotta mt-1">0</p>
+        </div>
+        <div class="bg-card border border-softline rounded-2xl p-4">
+          <p class="text-xs font-medium text-warmgray">Açık Şikayet</p>
+          <p id="stat-open-reports" class="font-editorial text-3xl font-semibold text-charcoal mt-1">0</p>
+        </div>
+        <div class="bg-card border border-softline rounded-2xl p-4">
+          <p class="text-xs font-medium text-warmgray">Mekan Önerisi</p>
+          <p id="stat-suggestions" class="font-editorial text-3xl font-semibold text-sage mt-1">0</p>
+        </div>
+        <div class="bg-card border border-softline rounded-2xl p-4">
+          <p class="text-xs font-medium text-warmgray">Yayında / Taslak</p>
+          <p id="stat-places" class="font-editorial text-3xl font-semibold text-charcoal mt-1">0 / 0</p>
+        </div>
+      </div>
+
+      <!-- Admin Alt Sekmeleri -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-softline pb-px" role="tablist" aria-label="Admin sekmeleri">
+        <button type="button" data-admin-tab="yorumlar" class="admin-tab-btn px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 whitespace-nowrap transition-colors">
+          Yorumlar
+        </button>
+        <button type="button" data-admin-tab="sikayetler" class="admin-tab-btn px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 whitespace-nowrap transition-colors">
+          Şikayetler
+        </button>
+        <button type="button" data-admin-tab="mekanlar" class="admin-tab-btn px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 whitespace-nowrap transition-colors">
+          Mekanlar &amp; Taslaklar
+        </button>
+        <button type="button" data-admin-tab="oneriler" class="admin-tab-btn px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 whitespace-nowrap transition-colors">
+          Mekan Önerileri
+        </button>
+        <button type="button" data-admin-tab="veri" class="admin-tab-btn px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 whitespace-nowrap transition-colors">
+          Veri / JSON Araçları
+        </button>
+      </div>
+
+      <!-- Alt Sekme: Yorumlar -->
+      <div id="admin-panel-yorumlar" class="admin-panel bg-card border border-softline rounded-2xl overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 border-b border-softline flex flex-wrap items-center justify-between gap-2 bg-cream/40">
+          <h2 class="font-editorial text-lg font-semibold text-charcoal">Yorum Moderasyonu</h2>
+          <div class="flex items-center gap-1 bg-paper p-1 rounded-xl border border-softline text-xs font-medium">
+            <button type="button" data-review-filter="pending" class="review-filter-btn px-3 py-1 rounded-lg transition-colors">Onay Bekleyenler</button>
+            <button type="button" data-review-filter="approved" class="review-filter-btn px-3 py-1 rounded-lg transition-colors">Yayındakiler</button>
+          </div>
+        </div>
+        <div id="admin-reviews-list" class="divide-y divide-softline"></div>
+      </div>
+
+      <!-- Alt Sekme: Şikayetler -->
+      <div id="admin-panel-sikayetler" class="admin-panel hidden bg-card border border-softline rounded-2xl overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 border-b border-softline flex flex-wrap items-center justify-between gap-2 bg-cream/40">
+          <h2 class="font-editorial text-lg font-semibold text-charcoal">Şikayet Kuyruğu</h2>
+          <div class="flex items-center gap-1 bg-paper p-1 rounded-xl border border-softline text-xs font-medium">
+            <button type="button" data-report-filter="acik" class="report-filter-btn px-3 py-1 rounded-lg transition-colors">Açık Şikayetler</button>
+            <button type="button" data-report-filter="cozuldu" class="report-filter-btn px-3 py-1 rounded-lg transition-colors">Çözülenler</button>
+          </div>
+        </div>
+        <div id="admin-reports-list" class="divide-y divide-softline"></div>
+      </div>
+
+      <!-- Alt Sekme: Mekanlar & Taslaklar -->
+      <div id="admin-panel-mekanlar" class="admin-panel hidden bg-card border border-softline rounded-2xl overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 border-b border-softline bg-cream/40 flex items-center justify-between">
+          <h2 class="font-editorial text-lg font-semibold text-charcoal">Mekanlar &amp; Taslaklar</h2>
+          <span class="text-xs text-warmgray">Yayın durumunu tek tıkla değiştir</span>
+        </div>
+        <div id="admin-places-list" class="divide-y divide-softline"></div>
+      </div>
+
+      <!-- Alt Sekme: Mekan Önerileri -->
+      <div id="admin-panel-oneriler" class="admin-panel hidden bg-card border border-softline rounded-2xl overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 border-b border-softline bg-cream/40">
+          <h2 class="font-editorial text-lg font-semibold text-charcoal">Gelen Mekan Önerileri</h2>
+        </div>
+        <div id="admin-suggestions-list" class="divide-y divide-softline"></div>
+      </div>
+
+      <!-- Alt Sekme: Veri / JSON Araçları -->
+      <div id="admin-panel-veri" class="admin-panel hidden bg-card border border-softline rounded-2xl p-5 space-y-4 shadow-sm">
+        <div>
+          <h2 class="font-editorial text-lg font-semibold text-charcoal">Veri / JSON Araçları</h2>
+          <p class="text-xs sm:text-sm text-warmgray mt-1">
+            Mevcut tüm mekan, yorum, şikayet, öneri ve kullanıcı verilerini JSON olarak kopyalayabilir veya indirebilirsin.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btn-copy-json" class="px-4 py-2 rounded-xl bg-charcoal text-white text-sm font-medium hover:opacity-90 transition-opacity">
+            JSON Kopyala
+          </button>
+          <button type="button" id="btn-download-json" class="px-4 py-2 rounded-xl bg-sage text-white text-sm font-medium hover:opacity-95 transition-opacity">
+            seyrek_veri.json İndir
+          </button>
+          <button type="button" id="btn-reset-data" class="px-4 py-2 rounded-xl border border-red-200 bg-rose-tint text-red-800 text-sm font-medium hover:bg-red-100/70 transition-colors sm:ml-auto">
+            Varsayılan Veriye Sıfırla
+          </button>
+        </div>
+        <pre id="json-preview-code" class="bg-charcoal text-[#F3EDE3] text-xs p-4 rounded-xl overflow-x-auto max-h-80 leading-relaxed font-mono"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ALT BİLGİ ==================== -->
+  <footer class="border-t border-softline mt-12 py-6 bg-paper">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-warmgray">
+      <p><strong class="text-charcoal font-medium">Seyrekte ne yenir?</strong> &mdash; İzmir Seyrek için editoryal kafe &amp; yemek rehberi prototipi.</p>
+      <p>Kimlik doğrulama ve veriler test amaçlı tarayıcıda (localStorage) simüle edilir.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== ÇEKMECE (DRAWER): MEKAN DETAY & YORUMLAR ==================== -->
+  <div
+    id="modal-detail"
+    class="hidden fixed inset-0 z-50 flex justify-end bg-charcoal/45 backdrop-blur-[2px] animate-fade-in"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detail-title"
+  >
+    <div class="bg-card w-full max-w-2xl h-full shadow-2xl border-l border-softline flex flex-col overflow-hidden animate-drawer">
+      <!-- Üst çubuk -->
+      <div class="px-5 py-4 border-b border-softline bg-cream/60 flex items-start justify-between gap-3 shrink-0">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="detail-category-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            <span id="detail-price-badge" class="px-2 py-0.5 rounded-full text-xs font-medium bg-white border border-softline text-charcoal"></span>
+            <span id="detail-sample-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-tint text-terracotta border border-terracotta/25">Örnek Şablon</span>
+            <span id="detail-date" class="text-xs text-warmgray"></span>
+          </div>
+          <h2 id="detail-title" class="font-editorial text-2xl font-semibold text-charcoal leading-snug"></h2>
+          <p id="detail-location" class="text-xs sm:text-sm text-warmgray flex items-center gap-1.5"></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="btn-detail-edit"
+            class="hidden px-3 py-1.5 rounded-lg border border-softline bg-white text-xs font-medium text-charcoal hover:border-terracotta hover:text-terracotta transition-colors"
+          >
+            Düzenle
+          </button>
+          <button
+            type="button"
+            data-close-modal="modal-detail"
+            class="p-1.5 rounded-lg text-warmgray hover:text-charcoal hover:bg-softline/50 transition-colors"
+            aria-label="Kapat"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kaydırılabilir içerik -->
+      <div class="p-5 overflow-y-auto space-y-6 flex-1">
+        <!-- Editör Puanları + Topluluk Ortalaması -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div id="detail-editor-scores" class="bg-paper border border-softline rounded-xl p-4 space-y-2.5"></div>
+          <div id="detail-community-scores" class="bg-sage-light/60 border border-sage/20 rounded-xl p-4 space-y-2.5"></div>
+        </div>
+
+        <!-- Özellikler Kontrol Listesi -->
+        <div class="space-y-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-warmgray">Çalışma ve Ortam Özellikleri</h3>
+          <div id="detail-tags-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Editör Notu -->
+        <div class="space-y-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-warmgray">Editör Notu</h3>
+          <p id="detail-notes" class="text-sm leading-relaxed text-charcoal/90 bg-paper/60 border border-softline rounded-xl p-4"></p>
+        </div>
+
+        <!-- Puan Ver ve Yorum Yap Bölümü -->
+        <div id="detail-review-form-container" class="pt-2 border-t border-softline">
+          <!-- JS ile misafir kilitli kartı veya puan/yorum formu render edilecek -->
+        </div>
+
+        <!-- Yorumlar Listesi -->
+        <div class="space-y-3 pt-2 border-t border-softline">
+          <div class="flex items-center justify-between">
+            <h3 class="font-editorial text-lg font-semibold text-charcoal">Yorumlar</h3>
+            <span id="detail-reviews-count" class="text-xs font-medium text-warmgray"></span>
+          </div>
+          <div id="detail-reviews-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GİRİŞ YAP / KAYIT OL (AUTH) ==================== -->
+  <div
+    id="modal-auth"
+    class="hidden fixed inset-0 z-[55] flex items-center justify-center p-4 bg-charcoal/50 backdrop-blur-[2px] animate-fade-in"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="auth-modal-title"
+  >
+    <div class="bg-card w-full max-w-md rounded-2xl shadow-2xl border border-softline overflow-hidden animate-slide-up">
+      <div class="px-5 py-4 border-b border-softline bg-cream/60 flex items-center justify-between">
+        <div>
+          <h2 id="auth-modal-title" class="font-editorial text-xl font-semibold text-charcoal">Hesabına Giriş Yap</h2>
+          <p class="text-xs text-warmgray mt-0.5">Yorum ve puan bırakmak için oturum aç.</p>
+        </div>
+        <button
+          type="button"
+          data-close-modal="modal-auth"
+          class="p-1.5 rounded-lg text-warmgray hover:text-charcoal hover:bg-softline/50"
+          aria-label="Kapat"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Sekmeler -->
+        <div class="grid grid-cols-2 gap-1 p-1 bg-cream rounded-xl border border-softline">
+          <button type="button" data-auth-tab="login" class="auth-tab-btn py-2 rounded-lg text-sm font-medium transition-colors">Giriş Yap</button>
+          <button type="button" data-auth-tab="register" class="auth-tab-btn py-2 rounded-lg text-sm font-medium transition-colors">Kayıt Ol</button>
+        </div>
+
+        <!-- Hata Mesajı -->
+        <div id="auth-error" class="hidden px-3 py-2 rounded-lg bg-rose-tint border border-red-200 text-xs font-medium text-red-800"></div>
+
+        <!-- Giriş Formu -->
+        <form id="form-login" class="space-y-3">
+          <div>
+            <label for="login-email" class="block text-xs font-medium text-warmgray mb-1">E-posta</label>
+            <input id="login-email" type="email" required placeholder="ornek@seyrek.test" class="w-full px-3.5 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-xs font-medium text-warmgray mb-1">Şifre</label>
+            <input id="login-password" type="password" required placeholder="••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition-colors shadow-sm">
+            Giriş Yap
+          </button>
+        </form>
+
+        <!-- Kayıt Formu -->
+        <form id="form-register" class="hidden space-y-3">
+          <div>
+            <label for="reg-name" class="block text-xs font-medium text-warmgray mb-1">Ad / Kullanıcı Adı</label>
+            <input id="reg-name" type="text" required maxlength="40" placeholder="Örn. Zeynep" class="w-full px-3.5 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="reg-email" class="block text-xs font-medium text-warmgray mb-1">E-posta</label>
+            <input id="reg-email" type="email" required placeholder="zeynep@seyrek.test" class="w-full px-3.5 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="reg-password" class="block text-xs font-medium text-warmgray mb-1">Şifre</label>
+            <input id="reg-password" type="password" required minlength="4" placeholder="En az 4 karakter" class="w-full px-3.5 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-sage text-white text-sm font-semibold hover:opacity-95 transition-opacity shadow-sm">
+            Üye Hesabı Oluştur
+          </button>
+          <p class="text-[11px] text-warmgray text-center">Kayıt olan herkes otomatik olarak standart <strong>Üye</strong> rolü alır.</p>
+        </form>
+
+        <!-- Prototip Test Hesapları -->
+        <div class="bg-paper border border-softline rounded-xl p-3.5 space-y-2.5">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-warmgray">Prototip Test Hesapları</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              type="button"
+              id="btn-quick-admin"
+              class="text-left px-3 py-2 rounded-lg bg-white border border-softline hover:border-terracotta transition-colors"
+            >
+              <span class="block text-xs font-semibold text-charcoal">Admin Hesabı</span>
+              <span class="block text-[10px] text-warmgray truncate">admin@seyrekteneyenir.test</span>
+            </button>
+            <button
+              type="button"
+              id="btn-quick-user"
+              class="text-left px-3 py-2 rounded-lg bg-white border border-softline hover:border-sage transition-colors"
+            >
+              <span class="block text-xs font-semibold text-charcoal">Örnek Üye</span>
+              <span class="block text-[10px] text-warmgray truncate">deniz@seyrek.test</span>
+            </button>
+          </div>
+          <p class="text-[10px] text-warmgray leading-snug">
+            Not: Bu prototipte giriş ve yetki kontrolü test amaçlı <code>localStorage</code> ile simüle edilmektedir.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          data-close-modal="modal-auth"
+          class="w-full py-2 text-xs font-medium text-warmgray hover:text-charcoal underline underline-offset-4"
+        >
+          Misafir olarak devam et
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: YORUM ŞİKAYET ET ==================== -->
+  <div
+    id="modal-report"
+    class="hidden fixed inset-0 z-[58] flex items-center justify-center p-4 bg-charcoal/50 backdrop-blur-[2px] animate-fade-in"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="report-modal-title"
+  >
+    <div class="bg-card w-full max-w-md rounded-2xl shadow-2xl border border-softline overflow-hidden animate-slide-up">
+      <div class="px-5 py-4 border-b border-softline bg-cream/60 flex items-center justify-between">
+        <h2 id="report-modal-title" class="font-editorial text-xl font-semibold text-charcoal">Yorumu Şikayet Et</h2>
+        <button type="button" data-close-modal="modal-report" class="p-1.5 rounded-lg text-warmgray hover:text-charcoal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="form-report" class="p-5 space-y-4">
+        <input type="hidden" id="report-review-id" />
+        <p id="report-target-preview" class="text-xs text-warmgray bg-paper border border-softline rounded-lg p-3 italic line-clamp-2"></p>
+        <div>
+          <label for="report-reason" class="block text-xs font-medium text-warmgray mb-1">Şikayet sebebi</label>
+          <select id="report-reason" class="w-full px-3 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta">
+            <option value="Spam / Reklam">Spam / Reklam</option>
+            <option value="Hakaret / Uygunsuz Dil">Hakaret / Uygunsuz Dil</option>
+            <option value="Yanıltıcı Bilgi">Yanıltıcı Bilgi</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+        </div>
+        <div>
+          <label for="report-desc" class="block text-xs font-medium text-warmgray mb-1">Kısa açıklama</label>
+          <textarea id="report-desc" rows="3" maxlength="300" placeholder="İstersen nedenini kısaca yazabilirsin..." class="w-full px-3 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta resize-none"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="modal-report" class="px-4 py-2 rounded-xl border border-softline text-sm font-medium text-warmgray hover:text-charcoal">Vazgeç</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta text-white text-sm font-medium hover:bg-terracotta-dark transition-colors">Şikayeti Gönder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: MEKAN EKLE / DÜZENLE (ADMIN) ==================== -->
+  <div
+    id="modal-place-form"
+    class="hidden fixed inset-0 z-[56] flex items-center justify-center sm:p-4 bg-charcoal/50 backdrop-blur-[2px] animate-fade-in"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="place-form-title"
+  >
+    <div class="bg-card w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-xl sm:rounded-2xl shadow-2xl border border-softline flex flex-col overflow-hidden animate-slide-up">
+      <div class="px-5 py-4 border-b border-softline bg-cream/60 flex items-center justify-between shrink-0">
+        <h2 id="place-form-title" class="font-editorial text-xl font-semibold text-charcoal">Yeni Mekan Ekle</h2>
+        <button type="button" data-close-modal="modal-place-form" class="p-1.5 rounded-lg text-warmgray hover:text-charcoal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="form-place" class="p-5 overflow-y-auto space-y-4 flex-1">
+        <input type="hidden" id="pf-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="sm:col-span-2">
+            <label for="pf-name" class="block text-xs font-medium text-warmgray mb-1">Mekan adı *</label>
+            <input id="pf-name" type="text" required maxlength="80" class="w-full px-3 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="pf-cat" class="block text-xs font-medium text-warmgray mb-1">Kategori</label>
+            <select id="pf-cat" class="w-full px-3 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta">
+              <option value="Kahve">Kahve</option>
+              <option value="Yemek">Yemek</option>
+              <option value="Tatlı">Tatlı</option>
+            </select>
+          </div>
+          <div>
+            <label for="pf-price" class="block text-xs font-medium text-warmgray mb-1">Fiyat bandı</label>
+            <select id="pf-price" class="w-full px-3 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta">
+              <option value="₺">₺ (Ekonomik)</option>
+              <option value="₺₺">₺₺ (Orta)</option>
+              <option value="₺₺₺">₺₺₺ (Yüksek)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pf-location" class="block text-xs font-medium text-warmgray mb-1">Konum notu</label>
+            <input id="pf-location" type="text" maxlength="80" class="w-full px-3 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="pf-status" class="block text-xs font-medium text-warmgray mb-1">Durum</label>
+            <select id="pf-status" class="w-full px-3 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta">
+              <option value="taslak">Taslak</option>
+              <option value="yayinda">Yayında</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-paper border border-softline rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-warmgray">Editör Puanları</span>
+            <span class="text-[11px] text-warmgray">Taslakta 0 bırakabilirsin</span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-medium">
+              <label for="pf-lezzet">Lezzet</label>
+              <span id="pf-lezzet-val" class="text-terracotta font-semibold">0</span>
+            </div>
+            <input id="pf-lezzet" type="range" min="0" max="5" step="0.5" value="0" class="editorial-range" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-medium">
+              <label for="pf-ortam">Ortam</label>
+              <span id="pf-ortam-val" class="text-terracotta font-semibold">0</span>
+            </div>
+            <input id="pf-ortam" type="range" min="0" max="5" step="0.5" value="0" class="editorial-range" />
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-medium">
+              <label for="pf-ders">Ders Çalışma</label>
+              <span id="pf-ders-val" class="text-sage font-semibold">0</span>
+            </div>
+            <input id="pf-ders" type="range" min="0" max="5" step="0.5" value="0" class="editorial-range" />
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="block text-xs font-medium text-warmgray">Çalışma ve ortam etiketleri</span>
+          <div id="pf-tags-container" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div>
+          <label for="pf-notes" class="block text-xs font-medium text-warmgray mb-1">Editör notu</label>
+          <textarea id="pf-notes" rows="3" maxlength="600" class="w-full px-3 py-2.5 rounded-xl border border-softline bg-paper/60 text-sm focus:bg-white focus:border-terracotta resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-softline">
+          <button type="button" data-close-modal="modal-place-form" class="px-4 py-2 rounded-xl border border-softline text-sm font-medium text-warmgray hover:text-charcoal">Vazgeç</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition-colors">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ONAY MODALI (confirm yerine) ==================== -->
+  <div
+    id="modal-confirm"
+    class="hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-charcoal/50 backdrop-blur-[2px] animate-fade-in"
+    role="alertdialog"
+    aria-modal="true"
+  >
+    <div class="bg-card w-full max-w-sm rounded-2xl shadow-2xl border border-softline p-5 space-y-4 animate-slide-up">
+      <div class="space-y-1.5">
+        <h3 id="confirm-title" class="font-editorial text-lg font-semibold text-charcoal">Onaylıyor musun?</h3>
+        <p id="confirm-message" class="text-sm text-warmgray"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" id="btn-confirm-cancel" class="px-4 py-2 rounded-xl border border-softline text-sm font-medium text-warmgray hover:text-charcoal">Vazgeç</button>
+        <button type="button" id="btn-confirm-ok" class="px-4 py-2 rounded-xl bg-red-700 text-white text-sm font-medium hover:bg-red-800 transition-colors">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST BİLDİRİM ALANI ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 max-w-xs sm:max-w-sm w-full pointer-events-none px-4 sm:px-0" aria-live="polite"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'seyrekte_ne_yenir_auth_v1';
+
+      const TAG_META = {
+        priz: { label: 'Priz', short: 'Priz' },
+        wifi: { label: 'Wi-Fi', short: 'Wi-Fi' },
+        sakin: { label: 'Sakin / Ders', short: 'Sakin / Ders' },
+        sigarasiz: { label: 'Sigarasız İç Alan', short: 'Sigarasız' },
+        acik_alan: { label: 'Açık Alan', short: 'Açık Alan' },
+        uzun_oturma: { label: 'Uzun Oturma', short: 'Uzun Oturma' }
+      };
+
+      /* ---------------------------------------------------------
+         BAŞLANGIÇ ÖRNEK VERİLERİ
+      --------------------------------------------------------- */
+      function getInitialData() {
+        return {
+          users: [
+            {
+              id: 'u_admin',
+              name: 'Admin',
+              email: 'admin@seyrekteneyenir.test',
+              password: 'admin123',
+              role: 'admin'
+            },
+            {
+              id: 'u_deniz',
+              name: 'Deniz',
+              email: 'deniz@seyrek.test',
+              password: 'uye123',
+              role: 'user'
+            }
+          ],
+          currentUserId: null,
+          mekanlar: [
+            {
+              id: 'm1',
+              ad: 'Örnek Mekan — Köşe Kahve',
+              kategori: 'Kahve',
+              fiyat_bandi: '₺₺',
+              konum_notu: 'Kampüs yolu üzeri (şablon)',
+              durum: 'yayinda',
+              lezzet: 4,
+              ortam: 4.5,
+              ders_calisma: 5,
+              notlar: 'Geniş masaları ve duvar kenarındaki prizleri sayesinde uzun saatler ders çalışmak için oldukça rahat. Filtre kahvesi dengeli, arka plan müziği sakin.',
+              etiketler: ['priz', 'wifi', 'sakin', 'sigarasiz', 'uzun_oturma'],
+              tarih: '2026-12-22',
+              ornek_mi: true
+            },
+            {
+              id: 'm2',
+              ad: 'Örnek Mekan — Ev Yemekleri',
+              kategori: 'Yemek',
+              fiyat_bandi: '₺',
+              konum_notu: 'Seyrek merkez (şablon)',
+              durum: 'yayinda',
+              lezzet: 4.5,
+              ortam: 3,
+              ders_calisma: 1.5,
+              notlar: 'Öğle arasında hızlıca sıcak ev yemeği yemek için ideal. Porsiyonlar doyurucu, fiyatlar öğrenci dostu. Ders çalışmaya uygun değil.',
+              etiketler: ['sigarasiz'],
+              tarih: '2026-12-20',
+              ornek_mi: true
+            },
+            {
+              id: 'm3',
+              ad: 'Örnek Mekan — Fırın & Tatlı',
+              kategori: 'Tatlı',
+              fiyat_bandi: '₺₺',
+              konum_notu: 'Ana cadde civarı (şablon)',
+              durum: 'yayinda',
+              lezzet: 4.5,
+              ortam: 4,
+              ders_calisma: 3,
+              notlar: 'Günlük çıkan tatlılar taze ve paylaşmalık. Açık alanı hava güzelken ferah; priz sayısı kısıtlı olduğu için kısa okumalar için daha uygun.',
+              etiketler: ['wifi', 'acik_alan'],
+              tarih: '2026-12-18',
+              ornek_mi: true
+            },
+            {
+              id: 'm4',
+              ad: 'Örnek Mekan — Avlu Kahve & Atölye',
+              kategori: 'Kahve',
+              fiyat_bandi: '₺₺₺',
+              konum_notu: 'Ara sokak avlusu (şablon)',
+              durum: 'yayinda',
+              lezzet: 4.5,
+              ortam: 5,
+              ders_calisma: 4,
+              notlar: 'Atmosferi çok dingin, uzun oturmaya uygun rahat koltuklar ve iyi bir Wi-Fi bağlantısı var. Fiyat bandı ortalamanın biraz üzerinde.',
+              etiketler: ['priz', 'wifi', 'sakin', 'acik_alan', 'uzun_oturma'],
+              tarih: '2026-12-16',
+              ornek_mi: true
+            },
+            {
+              id: 'm5',
+              ad: 'Örnek Mekan — Taş Fırın Pide',
+              kategori: 'Yemek',
+              fiyat_bandi: '₺',
+              konum_notu: 'Durak yakını (şablon)',
+              durum: 'yayinda',
+              lezzet: 4,
+              ortam: 3,
+              ders_calisma: 1,
+              notlar: 'Arkadaş grubuyla hızlıca akşam yemeği yemek için pratik. Servis hızlı, ortam hareketli.',
+              etiketler: ['acik_alan'],
+              tarih: '2026-12-14',
+              ornek_mi: true
+            },
+            {
+              id: 'm6',
+              ad: 'Örnek Mekan — Sessiz Çalışma Kafe',
+              kategori: 'Kahve',
+              fiyat_bandi: '₺₺',
+              konum_notu: 'Kampüs arkası (şablon)',
+              durum: 'taslak',
+              lezzet: 0,
+              ortam: 0,
+              ders_calisma: 0,
+              notlar: 'Henüz ziyaret edilmedi. Üst katında sessiz masa düzeni olduğu söyleniyor.',
+              etiketler: [],
+              tarih: '2026-12-26',
+              ornek_mi: true
+            },
+            {
+              id: 'm7',
+              ad: 'Örnek Mekan — Gece Çorba & Ev Mutfağı',
+              kategori: 'Yemek',
+              fiyat_bandi: '₺',
+              konum_notu: 'Merkez kavşak (şablon)',
+              durum: 'taslak',
+              lezzet: 0,
+              ortam: 0,
+              ders_calisma: 0,
+              notlar: 'Final haftasında geç saatlere kadar açık olduğu için listeye eklendi.',
+              etiketler: [],
+              tarih: '2026-12-25',
+              ornek_mi: true
+            }
+          ],
+          yorumlar: [
+            {
+              id: 'y1',
+              mekan_id: 'm1',
+              user_id: 'u_deniz',
+              yazar: 'Deniz',
+              lezzet: 4,
+              ortam: 5,
+              ders: 5,
+              yorum: 'Vize haftasında iki gün üst üste gittim, priz ve internet hiç sorun çıkarmadı.',
+              onaylandi: true,
+              tarih: '2026-12-23'
+            },
+            {
+              id: 'y2',
+              mekan_id: 'm1',
+              user_id: 'u_sample_mert',
+              yazar: 'Mert',
+              lezzet: 4,
+              ortam: 4,
+              ders: 4,
+              yorum: 'Kahvesi dengeli ama akşamüstü biraz kalabalıklaşıyor.',
+              onaylandi: true,
+              tarih: '2026-12-24'
+            },
+            {
+              id: 'y3',
+              mekan_id: 'm2',
+              user_id: 'u_deniz',
+              yazar: 'Deniz',
+              lezzet: 5,
+              ortam: 3,
+              ders: 1,
+              yorum: 'Mercimek çorbası ve sulu yemekler gayet başarılı, tam fiyat/performans.',
+              onaylandi: true,
+              tarih: '2026-12-21'
+            },
+            {
+              id: 'y4',
+              mekan_id: 'm3',
+              user_id: 'u_sample_selin',
+              yazar: 'Selin',
+              lezzet: 5,
+              ortam: 4,
+              ders: 3,
+              yorum: 'Tatlılar günlük ve taze, bahçede oturmak ferah oluyor.',
+              onaylandi: true,
+              tarih: '2026-12-22'
+            },
+            {
+              id: 'y5',
+              mekan_id: 'm4',
+              user_id: 'u_sample_ece',
+              yazar: 'Ece',
+              lezzet: 4,
+              ortam: 5,
+              ders: 5,
+              yorum: 'Örnek onay bekleyen yorum: Uzun süre bilgisayar başında çalışmak için çok sakin bir mekan.',
+              onaylandi: false,
+              tarih: '2026-12-27'
+            }
+          ],
+          sikayetler: [
+            {
+              id: 's1',
+              yorum_id: 'y2',
+              sikayet_eden_id: 'u_deniz',
+              sikayet_eden: 'Deniz',
+              sebep: 'Yanıltıcı Bilgi',
+              aciklama: 'Örnek açık şikayet: Akşamüstü kalabalık bilgisi güncel olmayabilir, kontrol edilebilir.',
+              durum: 'acik',
+              tarih: '2026-12-27'
+            }
+          ],
+          mekan_onerileri: [
+            {
+              id: 'o1',
+              mekan_adi: 'Örnek Öneri — Gece Açık Çay Evi',
+              kategori: 'Kahve',
+              konum_notu: 'Kampüs yolu yan sokak',
+              sebep: 'Final haftasında geç saate kadar açık ve sessiz.',
+              tarih: '2026-12-26'
+            }
+          ]
+        };
+      }
+
+      /* ---------------------------------------------------------
+         STATE & LOCALSTORAGE
+      --------------------------------------------------------- */
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const seed = getInitialData();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+            return seed;
+          }
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.mekanlar) || !Array.isArray(parsed.users)) {
+            throw new Error('Geçersiz veri');
+          }
+          return parsed;
+        } catch (err) {
+          console.error('Veri yükleme hatası, varsayılan yüklendi:', err);
+          return getInitialData();
+        }
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+        } catch (err) {
+          showToast('Veri tarayıcıya kaydedilemedi.', 'error');
+        }
+      }
+
+      const state = {
+        data: loadData(),
+        view: 'rehber', // 'rehber' | 'oner' | 'admin'
+        adminTab: 'yorumlar', // 'yorumlar' | 'sikayetler' | 'mekanlar' | 'oneriler' | 'veri'
+        reviewFilter: 'pending', // 'pending' | 'approved'
+        reportFilter: 'acik', // 'acik' | 'cozuldu'
+        authTab: 'login', // 'login' | 'register'
+        filters: {
+          search: '',
+          category: 'Tümü',
+          price: 'Tümü',
+          sort: 'newest',
+          tags: []
+        },
+        activePlaceId: null,
+        pendingReturnAction: null, // Misafir aksiyon sonrası geri dönüş
+        reviewRatings: { lezzet: 4, ortam: 4, ders: 4 },
+        confirmCallback: null
+      };
+
+      function getCurrentUser() {
+        if (!state.data.currentUserId) return null;
+        return state.data.users.find((u) => u.id === state.data.currentUserId) || null;
+      }
+
+      function isAdmin() {
+        const u = getCurrentUser();
+        return Boolean(u && u.role === 'admin');
+      }
+
+      /* ---------------------------------------------------------
+         YARDIMCI FONKSİYONLAR
+      --------------------------------------------------------- */
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function uid(prefix) {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      }
+
+      function todayISO() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function formatScore(val) {
+        const num = Number(val) || 0;
+        return Number.isInteger(num) ? String(num) : num.toFixed(1);
+      }
+
+      function computeCommunityAverages(placeId) {
+        const approved = state.data.yorumlar.filter(
+          (y) => y.mekan_id === placeId && y.onaylandi
+        );
+        if (approved.length === 0) return null;
+        const avg = (key) =>
+          approved.reduce((sum, item) => sum + (Number(item[key]) || 0), 0) / approved.length;
+        return {
+          count: approved.length,
+          lezzet: avg('lezzet'),
+          ortam: avg('ortam'),
+          ders: avg('ders')
+        };
+      }
+
+      function getDisplayScores(place) {
+        const comm = computeCommunityAverages(place.id);
+        if (!comm) {
+          return {
+            lezzet: place.lezzet || 0,
+            ortam: place.ortam || 0,
+            ders: place.ders_calisma || 0
+          };
+        }
+        // Editör puanı ve onaylı üye puanlarının ortalaması
+        return {
+          lezzet: ((place.lezzet || 0) + comm.lezzet) / 2,
+          ortam: ((place.ortam || 0) + comm.ortam) / 2,
+          ders: ((place.ders_calisma || 0) + comm.ders) / 2
+        };
+      }
+
+      function getCategoryStyles(cat) {
+        if (cat === 'Kahve') {
+          return {
+            coverClass: 'cover-coffee',
+            badgeClass: 'bg-[#F0E1D2] text-[#6B3B1E]',
+            iconColor: 'text-[#8C4D27]',
+            iconSvg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3"/><path d="M10 2v3"/><path d="M14 2v3"/></svg>`
+          };
+        }
+        if (cat === 'Yemek') {
+          return {
+            coverClass: 'cover-food',
+            badgeClass: 'bg-[#F7E3D7] text-[#8F3F1A]',
+            iconColor: 'text-terracotta',
+            iconSvg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`
+          };
+        }
+        return {
+          coverClass: 'cover-dessert',
+          badgeClass: 'bg-sage-light text-sage',
+          iconColor: 'text-sage',
+          iconSvg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/></svg>`
+        };
+      }
+
+      function scoreBarHtml(label, value, colorClass) {
+        const num = Number(value) || 0;
+        const pct = Math.max(0, Math.min(100, (num / 5) * 100));
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-warmgray">${escapeHtml(label)}</span>
+              <span class="font-semibold text-charcoal tabular-nums">${formatScore(num)} <span class="text-warmgray/70 font-normal">/ 5</span></span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-softline/70 overflow-hidden">
+              <div class="h-full rounded-full ${colorClass} transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const bgClass =
+          type === 'success'
+            ? 'bg-sage text-white'
+            : type === 'error'
+              ? 'bg-red-800 text-white'
+              : 'bg-charcoal text-paper';
+        el.className = `pointer-events-auto ${bgClass} text-sm font-medium px-4 py-3 rounded-xl shadow-lg animate-toast`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => el.remove(), 220);
+        }, 3500);
+      }
+
+      function openConfirm(title, message, onConfirm, okLabel = 'Sil') {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        document.getElementById('btn-confirm-ok').textContent = okLabel;
+        state.confirmCallback = onConfirm;
+        document.getElementById('modal-confirm').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        document.getElementById('modal-confirm').classList.add('hidden');
+        state.confirmCallback = null;
+      }
+
+      /* ---------------------------------------------------------
+         ÜST BAR (AUTH DURUMU + NAV)
+      --------------------------------------------------------- */
+      function renderAuthStatusBar() {
+        const bar = document.getElementById('auth-status-bar');
+        const user = getCurrentUser();
+
+        if (!user) {
+          bar.innerHTML = `
+            <span class="text-warmgray text-[11px] sm:text-xs">
+              <strong class="text-charcoal font-medium">Misafir modundasınız</strong> — Yorum ve puan için giriş yapın
+            </span>
+            <button
+              type="button"
+              id="btn-header-auth"
+              class="px-3 py-1 rounded-full bg-terracotta text-white text-[11px] sm:text-xs font-semibold hover:bg-terracotta-dark transition-colors shadow-sm"
+            >
+              Giriş Yap / Kayıt Ol
+            </button>
+          `;
+          document.getElementById('btn-header-auth').addEventListener('click', () => openAuthModal('login'));
+        } else {
+          const roleBadge =
+            user.role === 'admin'
+              ? `<span class="px-2 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-bold uppercase tracking-wide">Admin</span>`
+              : `<span class="px-2 py-0.5 rounded-full bg-sage-light text-sage border border-sage/25 text-[10px] font-bold uppercase tracking-wide">Üye</span>`;
+          bar.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="text-charcoal font-semibold text-xs">${escapeHtml(user.name)}</span>
+              ${roleBadge}
+            </div>
+            <button
+              type="button"
+              id="btn-logout"
+              class="px-2.5 py-1 rounded-full border border-softline bg-white text-[11px] font-medium text-warmgray hover:text-charcoal hover:border-charcoal/40 transition-colors"
+            >
+              Çıkış Yap
+            </button>
+          `;
+          document.getElementById('btn-logout').addEventListener('click', () => {
+            state.data.currentUserId = null;
+            saveData();
+            if (state.view === 'admin') state.view = 'rehber';
+            renderAll();
+            showToast('Çıkış yapıldı. Misafir modundasınız.', 'info');
+          });
+        }
+      }
+
+      function renderNav() {
+        const adminBtn = document.getElementById('nav-admin-btn');
+        const showAdmin = isAdmin();
+        adminBtn.classList.toggle('hidden', !showAdmin);
+        adminBtn.classList.toggle('flex', showAdmin);
+
+        if (showAdmin) {
+          const pendingReviews = state.data.yorumlar.filter((y) => !y.onaylandi).length;
+          const openReports = state.data.sikayetler.filter((s) => s.durum === 'acik').length;
+          const suggestions = state.data.mekan_onerileri.length;
+          const total = pendingReviews + openReports + suggestions;
+          const badge = document.getElementById('admin-nav-badge');
+          badge.textContent = total;
+          badge.classList.toggle('hidden', total === 0);
+        }
+
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const isActive = btn.dataset.nav === state.view;
+          btn.className = `nav-tab px-3 py-2 rounded-lg text-sm font-medium transition-colors items-center gap-1.5 ${
+            btn.id === 'nav-admin-btn' && !showAdmin ? 'hidden' : 'flex'
+          } ${
+            isActive
+              ? 'bg-charcoal text-paper'
+              : 'text-warmgray hover:text-charcoal hover:bg-softline/50'
+          }`;
+        });
+      }
+
+      function switchView(viewName) {
+        if (viewName === 'admin' && !isAdmin()) {
+          showToast('Bu sayfaya yalnızca admin erişebilir.', 'error');
+          viewName = 'rehber';
+        }
+        state.view = viewName;
+        document.getElementById('view-rehber').classList.toggle('hidden', viewName !== 'rehber');
+        document.getElementById('view-oner').classList.toggle('hidden', viewName !== 'oner');
+        document.getElementById('view-admin').classList.toggle('hidden', viewName !== 'admin');
+        renderNav();
+        if (viewName === 'rehber') renderGuide();
+        if (viewName === 'admin') renderAdmin();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ---------------------------------------------------------
+         AUTH MODAL
+      --------------------------------------------------------- */
+      function openAuthModal(tab = 'login', returnPlaceId = null) {
+        state.authTab = tab;
+        if (returnPlaceId) {
+          state.pendingReturnAction = { placeId: returnPlaceId };
+        }
+        document.getElementById('auth-error').classList.add('hidden');
+        renderAuthTabs();
+        document.getElementById('modal-auth').classList.remove('hidden');
+      }
+
+      function renderAuthTabs() {
+        const isLogin = state.authTab === 'login';
+        document.getElementById('auth-modal-title').textContent = isLogin
+          ? 'Hesabına Giriş Yap'
+          : 'Yeni Hesap Oluştur';
+        document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+        document.getElementById('form-register').classList.toggle('hidden', isLogin);
+
+        document.querySelectorAll('.auth-tab-btn').forEach((btn) => {
+          const active = btn.dataset.authTab === state.authTab;
+          btn.className = `auth-tab-btn py-2 rounded-lg text-sm font-medium transition-colors ${
+            active ? 'bg-charcoal text-paper shadow-sm' : 'text-warmgray hover:text-charcoal'
+          }`;
+        });
+      }
+
+      function completeLogin(user) {
+        state.data.currentUserId = user.id;
+        saveData();
+        document.getElementById('modal-auth').classList.add('hidden');
+        document.getElementById('form-login').reset();
+        document.getElementById('form-register').reset();
+        renderAll();
+        showToast(
+          user.role === 'admin'
+            ? `Hoş geldin ${user.name}! Admin paneli aktif.`
+            : `Hoş geldin ${user.name}! Artık yorum ve puan bırakabilirsin.`,
+          'success'
+        );
+
+        // Misafir bir mekan içinden giriş yaptıysa aynı mekana geri dön
+        if (state.pendingReturnAction && state.pendingReturnAction.placeId) {
+          const pid = state.pendingReturnAction.placeId;
+          state.pendingReturnAction = null;
+          openPlaceDetail(pid);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         REHBER GÖRÜNÜMÜ
+      --------------------------------------------------------- */
+      function renderFilterControls() {
+        document.querySelectorAll('.cat-btn').forEach((btn) => {
+          const active = btn.dataset.cat === state.filters.category;
+          btn.className = `cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium border transition-colors whitespace-nowrap ${
+            active
+              ? 'bg-terracotta text-white border-terracotta'
+              : 'bg-paper text-charcoal border-softline hover:border-terracotta/50'
+          }`;
+        });
+
+        document.querySelectorAll('.price-btn').forEach((btn) => {
+          const active = btn.dataset.price === state.filters.price;
+          btn.className = `price-btn flex-1 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+            active ? 'bg-charcoal text-paper shadow-sm' : 'text-warmgray hover:text-charcoal'
+          }`;
+        });
+
+        document.getElementById('tag-filters-container').innerHTML = Object.entries(TAG_META)
+          .map(([key, meta]) => {
+            const active = state.filters.tags.includes(key);
+            return `
+              <button
+                type="button"
+                data-filter-tag="${key}"
+                class="px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+                  active
+                    ? 'bg-sage text-white border-sage'
+                    : 'bg-white text-warmgray border-softline hover:border-sage/60 hover:text-charcoal'
+                }"
+              >
+                ${escapeHtml(meta.label)}
+              </button>
+            `;
+          })
+          .join('');
+
+        const hasFilter =
+          state.filters.search.trim() !== '' ||
+          state.filters.category !== 'Tümü' ||
+          state.filters.price !== 'Tümü' ||
+          state.filters.tags.length > 0;
+        document.getElementById('btn-clear-filters').classList.toggle('hidden', !hasFilter);
+      }
+
+      function renderGuide() {
+        renderFilterControls();
+
+        const q = state.filters.search.trim().toLocaleLowerCase('tr');
+        let list = state.data.mekanlar.filter((m) => m.durum === 'yayinda');
+
+        if (state.filters.category !== 'Tümü') {
+          list = list.filter((m) => m.kategori === state.filters.category);
+        }
+        if (state.filters.price !== 'Tümü') {
+          list = list.filter((m) => m.fiyat_bandi === state.filters.price);
+        }
+        if (state.filters.tags.length > 0) {
+          list = list.filter((m) => state.filters.tags.every((t) => (m.etiketler || []).includes(t)));
+        }
+        if (q) {
+          list = list.filter((m) => {
+            const hay = `${m.ad} ${m.konum_notu} ${m.notlar}`.toLocaleLowerCase('tr');
+            return hay.includes(q);
+          });
+        }
+
+        list.sort((a, b) => {
+          const sa = getDisplayScores(a);
+          const sb = getDisplayScores(b);
+          if (state.filters.sort === 'ders') return sb.ders - sa.ders;
+          if (state.filters.sort === 'lezzet') return sb.lezzet - sa.lezzet;
+          if (state.filters.sort === 'ortam') return sb.ortam - sa.ortam;
+          return (b.tarih || '').localeCompare(a.tarih || '');
+        });
+
+        document.getElementById('published-count-label').textContent = `${list.length} mekan`;
+        const grid = document.getElementById('places-grid');
+        const empty = document.getElementById('places-empty');
+
+        if (list.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          grid.innerHTML = list
+            .map((m) => {
+              const style = getCategoryStyles(m.kategori);
+              const scores = getDisplayScores(m);
+              const approvedCount = state.data.yorumlar.filter(
+                (y) => y.mekan_id === m.id && y.onaylandi
+              ).length;
+              const tagsHtml = (m.etiketler || [])
+                .slice(0, 4)
+                .map(
+                  (t) =>
+                    `<span class="px-2 py-0.5 rounded-md bg-sage-light text-sage text-[11px] font-medium">${escapeHtml(
+                      TAG_META[t]?.short || t
+                    )}</span>`
+                )
+                .join('');
+
+              return `
+                <article
+                  data-open-place="${escapeHtml(m.id)}"
+                  tabindex="0"
+                  role="button"
+                  class="group bg-card border border-softline rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:border-terracotta/50 hover:shadow-md transition-all text-left"
+                >
+                  <div class="${style.coverClass} px-4 py-3 border-b border-softline/70 flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${style.badgeClass}">${escapeHtml(m.kategori)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-white/85 text-charcoal border border-softline/70">${escapeHtml(m.fiyat_bandi)}</span>
+                      ${m.ornek_mi ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white/80 text-terracotta border border-terracotta/25">Örnek</span>` : ''}
+                    </div>
+                    <span class="${style.iconColor} opacity-85">${style.iconSvg}</span>
+                  </div>
+
+                  <div class="p-4 sm:p-5 flex-1 flex flex-col gap-3.5">
+                    <div>
+                      <h3 class="font-editorial text-lg font-semibold text-charcoal group-hover:text-terracotta transition-colors leading-snug">
+                        ${escapeHtml(m.ad)}
+                      </h3>
+                      <p class="text-xs text-warmgray mt-1 flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>${escapeHtml(m.konum_notu || 'Seyrek')}</span>
+                      </p>
+                    </div>
+
+                    <div class="space-y-2">
+                      ${scoreBarHtml('Lezzet', scores.lezzet, 'bg-terracotta')}
+                      ${scoreBarHtml('Ortam', scores.ortam, 'bg-[#B98B56]')}
+                      ${scoreBarHtml('Ders', scores.ders, 'bg-sage')}
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5 min-h-[22px]">
+                      ${tagsHtml}
+                    </div>
+
+                    <div class="mt-auto pt-3 border-t border-softline/70 flex items-center justify-between text-xs">
+                      <span class="text-warmgray">${approvedCount} onaylı yorum</span>
+                      <span class="font-semibold text-terracotta group-hover:underline underline-offset-4">İncele &rarr;</span>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+        }
+
+        // Yakında İncelenecekler
+        const drafts = state.data.mekanlar.filter((m) => m.durum === 'taslak');
+        const draftsEl = document.getElementById('drafts-preview-list');
+        if (drafts.length === 0) {
+          draftsEl.innerHTML = `<div class="md:col-span-2 bg-card/70 border border-dashed border-softline rounded-xl p-5 text-center text-sm text-warmgray">Şu an taslak mekan bulunmuyor.</div>`;
+        } else {
+          draftsEl.innerHTML = drafts
+            .map((d) => {
+              const style = getCategoryStyles(d.kategori);
+              return `
+                <div class="bg-card/85 border border-dashed border-softline rounded-xl p-4 flex items-start justify-between gap-3">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${style.badgeClass}">${escapeHtml(d.kategori)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-cream text-warmgray">Henüz puanlanmadı</span>
+                    </div>
+                    <h3 class="font-editorial text-base font-semibold text-charcoal">${escapeHtml(d.ad)}</h3>
+                    <p class="text-xs text-warmgray">${escapeHtml(d.konum_notu || 'Seyrek')} ${d.notlar ? '&bull; ' + escapeHtml(d.notlar) : ''}</p>
+                  </div>
+                  ${
+                    isAdmin()
+                      ? `<button type="button" data-edit-place="${escapeHtml(d.id)}" class="px-2.5 py-1.5 rounded-lg border border-softline bg-paper text-xs font-medium text-charcoal hover:border-terracotta shrink-0">Düzenle</button>`
+                      : ''
+                  }
+                </div>
+              `;
+            })
+            .join('');
+        }
+      }
+
+      /* ---------------------------------------------------------
+         MEKAN DETAY ÇEKMECESİ & YORUMLAR
+      --------------------------------------------------------- */
+      function openPlaceDetail(placeId) {
+        const place = state.data.mekanlar.find((m) => m.id === placeId);
+        if (!place) return;
+        state.activePlaceId = place.id;
+        state.reviewRatings = { lezzet: 4, ortam: 4, ders: 4 };
+
+        const style = getCategoryStyles(place.kategori);
+        const catBadge = document.getElementById('detail-category-badge');
+        catBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${style.badgeClass}`;
+        catBadge.textContent = place.kategori;
+
+        document.getElementById('detail-price-badge').textContent = place.fiyat_bandi;
+        document.getElementById('detail-sample-badge').classList.toggle('hidden', !place.ornek_mi);
+        document.getElementById('detail-date').textContent = place.tarih ? `Ziyaret: ${place.tarih}` : '';
+        document.getElementById('detail-title').textContent = place.ad;
+        document.getElementById('detail-location').innerHTML = `
+          <svg class="w-4 h-4 text-warmgray" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>${escapeHtml(place.konum_notu || 'Seyrek')}</span>
+        `;
+
+        document.getElementById('btn-detail-edit').classList.toggle('hidden', !isAdmin());
+
+        // Editör puanları
+        document.getElementById('detail-editor-scores').innerHTML = `
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-warmgray mb-2">Editör Puanı</h3>
+          ${scoreBarHtml('Lezzet', place.lezzet, 'bg-terracotta')}
+          ${scoreBarHtml('Ortam', place.ortam, 'bg-[#B98B56]')}
+          ${scoreBarHtml('Ders', place.ders_calisma, 'bg-sage')}
+        `;
+
+        // Topluluk ortalaması
+        const comm = computeCommunityAverages(place.id);
+        document.getElementById('detail-community-scores').innerHTML = comm
+          ? `
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-sage">Topluluk Ortalaması</h3>
+              <span class="text-[11px] text-sage font-medium">${comm.count} oy</span>
+            </div>
+            ${scoreBarHtml('Lezzet', comm.lezzet, 'bg-terracotta')}
+            ${scoreBarHtml('Ortam', comm.ortam, 'bg-[#B98B56]')}
+            ${scoreBarHtml('Ders', comm.ders, 'bg-sage')}
+          `
+          : `
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-sage mb-2">Topluluk Ortalaması</h3>
+            <p class="text-xs text-warmgray leading-relaxed pt-3">Henüz onaylı üye puanı bulunmuyor. İlk puanı sen verebilirsin.</p>
+          `;
+
+        // Çalışma özellikleri
+        document.getElementById('detail-tags-checklist').innerHTML = Object.entries(TAG_META)
+          .map(([key, meta]) => {
+            const has = (place.etiketler || []).includes(key);
+            return has
+              ? `<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-sage-light border border-sage/20 text-xs sm:text-sm text-sage font-medium">
+                   <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                   <span>${escapeHtml(meta.label)}</span>
+                 </div>`
+              : `<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-paper border border-softline text-xs sm:text-sm text-warmgray/75">
+                   <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                   <span class="line-through">${escapeHtml(meta.label)}</span>
+                 </div>`;
+          })
+          .join('');
+
+        document.getElementById('detail-notes').textContent =
+          place.notlar || 'Henüz detaylı not eklenmedi.';
+
+        renderDetailReviewForm();
+        renderDetailReviews(place.id);
+        document.getElementById('modal-detail').classList.remove('hidden');
+      }
+
+      function renderDetailReviewForm() {
+        const container = document.getElementById('detail-review-form-container');
+        const user = getCurrentUser();
+
+        if (!user) {
+          container.innerHTML = `
+            <div class="bg-cream border border-softline rounded-2xl p-5 text-center space-y-3">
+              <div class="w-10 h-10 rounded-full bg-white border border-softline text-terracotta mx-auto flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-editorial text-lg font-semibold text-charcoal">Puan Ver ve Yorum Yap</h3>
+                <p class="text-xs sm:text-sm text-warmgray max-w-sm mx-auto">Yorum yapmak ve puan vermek için hesap oluşturmanız veya giriş yapmanız gerekir.</p>
+              </div>
+              <button
+                type="button"
+                id="btn-drawer-login"
+                class="inline-flex items-center px-5 py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition-colors shadow-sm"
+              >
+                Giriş Yap / Kayıt Ol
+              </button>
+            </div>
+          `;
+          document.getElementById('btn-drawer-login').addEventListener('click', () => {
+            openAuthModal('login', state.activePlaceId);
+          });
+          return;
+        }
+
+        const pickerRow = (key, label) => {
+          const val = state.reviewRatings[key];
+          let stars = '';
+          for (let i = 1; i <= 5; i++) {
+            const active = i <= val;
+            stars += `
+              <button type="button" data-rate-key="${key}" data-rate-val="${i}" class="p-0.5 hover:scale-110 transition-transform" aria-label="${label} ${i} yıldız">
+                <svg class="w-5 h-5 ${active ? 'text-terracotta fill-terracotta' : 'text-softline fill-softline'}" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>`;
+          }
+          return `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-medium text-charcoal">${label}</span>
+              <div class="flex items-center gap-0.5">${stars}</div>
+            </div>
+          `;
+        };
+
+        container.innerHTML = `
+          <form id="form-add-review" class="bg-paper border border-softline rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-editorial text-lg font-semibold text-charcoal">Puan Ver ve Yorum Yap</h3>
+              <span class="text-[11px] font-medium text-warmgray">${escapeHtml(user.name)}</span>
+            </div>
+            <div class="bg-white border border-softline rounded-xl p-3 space-y-2">
+              ${pickerRow('lezzet', 'Lezzet')}
+              ${pickerRow('ortam', 'Ortam')}
+              ${pickerRow('ders', 'Ders Çalışma')}
+            </div>
+            <div>
+              <label for="review-text" class="sr-only">Yorumun</label>
+              <textarea
+                id="review-text"
+                rows="3"
+                required
+                maxlength="500"
+                placeholder="Kahvesi, sessizliği, priz durumu veya fiyatları nasıldı?"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-softline bg-white text-sm focus:border-terracotta resize-none"
+              ></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-[11px] text-warmgray">
+                ${user.role === 'admin' ? 'Admin yorumun doğrudan yayına alınır.' : 'Yorumun admin onayından sonra herkese görünür.'}
+              </p>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-dark transition-colors">
+                Gönder
+              </button>
+            </div>
+          </form>
+        `;
+
+        container.querySelectorAll('[data-rate-key]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.reviewRatings[btn.dataset.rateKey] = Number(btn.dataset.rateVal);
+            renderDetailReviewForm();
+          });
+        });
+
+        document.getElementById('form-add-review').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = document.getElementById('review-text').value.trim();
+          if (!text || !state.activePlaceId) return;
+          const approvedImmediately = user.role === 'admin';
+          state.data.yorumlar.unshift({
+            id: uid('y'),
+            mekan_id: state.activePlaceId,
+            user_id: user.id,
+            yazar: user.name,
+            lezzet: state.reviewRatings.lezzet,
+            ortam: state.reviewRatings.ortam,
+            ders: state.reviewRatings.ders,
+            yorum: text,
+            onaylandi: approvedImmediately,
+            tarih: todayISO()
+          });
+          saveData();
+          state.reviewRatings = { lezzet: 4, ortam: 4, ders: 4 };
+          renderAll();
+          openPlaceDetail(state.activePlaceId);
+          showToast(
+            approvedImmediately
+              ? 'Admin yorumun doğrudan yayına alındı.'
+              : 'İnceleme sırasına alındı, admin onayından sonra yayınlanacak.',
+            'success'
+          );
+        });
+      }
+
+      function renderDetailReviews(placeId) {
+        const user = getCurrentUser();
+        const visible = state.data.yorumlar
+          .filter((y) => {
+            if (y.mekan_id !== placeId) return false;
+            if (y.onaylandi) return true;
+            // Kullanıcı kendi bekleyen yorumunu görebilir, admin hepsini görebilir
+            return Boolean(user && (user.id === y.user_id || user.role === 'admin'));
+          })
+          .sort((a, b) => (b.tarih || '').localeCompare(a.tarih || ''));
+
+        const approvedCount = visible.filter((y) => y.onaylandi).length;
+        document.getElementById('detail-reviews-count').textContent = `${approvedCount} onaylı yorum`;
+
+        const list = document.getElementById('detail-reviews-list');
+        if (visible.length === 0) {
+          list.innerHTML = `<p class="text-sm text-warmgray bg-paper border border-dashed border-softline rounded-xl p-4 text-center">Henüz yorum yok. İlk yorumu sen bırakabilirsin.</p>`;
+          return;
+        }
+
+        list.innerHTML = visible
+          .map((r) => {
+            const isOwn = user && user.id === r.user_id;
+            const canDelete = Boolean(isOwn || isAdmin());
+            return `
+              <div class="bg-white border ${r.onaylandi ? 'border-softline' : 'border-terracotta/40 bg-amber-tint/40'} rounded-xl p-4 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm font-semibold text-charcoal">${escapeHtml(r.yazar)}</span>
+                    ${
+                      !r.onaylandi
+                        ? `<span class="px-2 py-0.5 rounded-full bg-amber-tint text-terracotta border border-terracotta/30 text-[10px] font-semibold">Onay Bekliyor</span>`
+                        : ''
+                    }
+                    <span class="text-[11px] text-warmgray">${escapeHtml(r.tarih || '')}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    ${
+                      r.onaylandi
+                        ? `<button type="button" data-report-review="${escapeHtml(r.id)}" class="inline-flex items-center gap-1 text-[11px] font-medium text-warmgray hover:text-terracotta transition-colors" title="Yorumu şikayet et">
+                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                             Şikayet Et
+                           </button>`
+                        : ''
+                    }
+                    ${
+                      canDelete
+                        ? `<button type="button" data-delete-review-inline="${escapeHtml(r.id)}" class="text-[11px] font-medium text-red-700 hover:underline">Sil</button>`
+                        : ''
+                    }
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-[11px] font-medium">
+                  <span class="px-2 py-0.5 rounded bg-amber-tint text-terracotta">Lezzet ${r.lezzet}/5</span>
+                  <span class="px-2 py-0.5 rounded bg-cream text-charcoal">Ortam ${r.ortam}/5</span>
+                  <span class="px-2 py-0.5 rounded bg-sage-light text-sage">Ders ${r.ders}/5</span>
+                </div>
+                <p class="text-sm text-charcoal/90 leading-relaxed">${escapeHtml(r.yorum)}</p>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      /* ---------------------------------------------------------
+         ADMIN PANELİ
+      --------------------------------------------------------- */
+      function renderAdmin() {
+        if (!isAdmin()) return;
+
+        const pendingReviews = state.data.yorumlar.filter((y) => !y.onaylandi).length;
+        const openReports = state.data.sikayetler.filter((s) => s.durum === 'acik').length;
+        const suggestions = state.data.mekan_onerileri.length;
+        const pubPlaces = state.data.mekanlar.filter((m) => m.durum === 'yayinda').length;
+        const draftPlaces = state.data.mekanlar.filter((m) => m.durum === 'taslak').length;
+
+        document.getElementById('stat-pending-reviews').textContent = pendingReviews;
+        document.getElementById('stat-open-reports').textContent = openReports;
+        document.getElementById('stat-suggestions').textContent = suggestions;
+        document.getElementById('stat-places').textContent = `${pubPlaces} / ${draftPlaces}`;
+
+        // Sekme stilleri
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          const active = btn.dataset.adminTab === state.adminTab;
+          btn.className = `admin-tab-btn px-4 py-2.5 text-sm font-medium rounded-t-xl border-b-2 whitespace-nowrap transition-colors ${
+            active
+              ? 'border-terracotta text-terracotta bg-card'
+              : 'border-transparent text-warmgray hover:text-charcoal'
+          }`;
+        });
+
+        document.querySelectorAll('.admin-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`admin-panel-${state.adminTab}`).classList.remove('hidden');
+
+        // 1. Yorumlar
+        document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+          const active = btn.dataset.reviewFilter === state.reviewFilter;
+          btn.className = `review-filter-btn px-3 py-1 rounded-lg transition-colors ${
+            active ? 'bg-charcoal text-paper' : 'text-warmgray hover:text-charcoal'
+          }`;
+        });
+        const reviews = state.data.yorumlar.filter((y) =>
+          state.reviewFilter === 'pending' ? !y.onaylandi : y.onaylandi
+        );
+        document.getElementById('admin-reviews-list').innerHTML =
+          reviews.length === 0
+            ? `<div class="p-6 text-center text-sm text-warmgray">${
+                state.reviewFilter === 'pending' ? 'Onay bekleyen yorum yok.' : 'Yayında yorum yok.'
+              }</div>`
+            : reviews
+                .map((r) => {
+                  const place = state.data.mekanlar.find((m) => m.id === r.mekan_id);
+                  return `
+                    <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                          <span class="font-semibold text-charcoal text-sm">${escapeHtml(r.yazar)}</span>
+                          <span class="text-warmgray">&bull; ${escapeHtml(place ? place.ad : 'Silinmiş mekan')}</span>
+                          <span class="text-warmgray/80">${escapeHtml(r.tarih || '')}</span>
+                        </div>
+                        <p class="text-[11px] font-medium text-warmgray">Lezzet ${r.lezzet} &bull; Ortam ${r.ortam} &bull; Ders ${r.ders}</p>
+                        <p class="text-sm text-charcoal/90">${escapeHtml(r.yorum)}</p>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        ${
+                          !r.onaylandi
+                            ? `<button type="button" data-admin-approve-review="${escapeHtml(r.id)}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-sage text-white hover:opacity-95">Onayla</button>`
+                            : `<button type="button" data-admin-hide-review="${escapeHtml(r.id)}" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-softline bg-white text-warmgray hover:text-charcoal">Gizle</button>`
+                        }
+                        <button type="button" data-admin-delete-review="${escapeHtml(r.id)}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-tint text-red-800 hover:bg-red-100">Sil</button>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('');
+
+        // 2. Şikayetler
+        document.querySelectorAll('.report-filter-btn').forEach((btn) => {
+          const active = btn.dataset.reportFilter === state.reportFilter;
+          btn.className = `report-filter-btn px-3 py-1 rounded-lg transition-colors ${
+            active ? 'bg-charcoal text-paper' : 'text-warmgray hover:text-charcoal'
+          }`;
+        });
+        const reports = state.data.sikayetler.filter((s) =>
+          state.reportFilter === 'acik' ? s.durum === 'acik' : s.durum !== 'acik'
+        );
+        document.getElementById('admin-reports-list').innerHTML =
+          reports.length === 0
+            ? `<div class="p-6 text-center text-sm text-warmgray">${
+                state.reportFilter === 'acik' ? 'Açık şikayet bulunmuyor.' : 'Çözülmüş şikayet yok.'
+              }</div>`
+            : reports
+                .map((s) => {
+                  const r = state.data.yorumlar.find((y) => y.id === s.yorum_id);
+                  return `
+                    <div class="px-5 py-4 space-y-2.5">
+                      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                        <div class="space-y-1">
+                          <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <span class="px-2 py-0.5 rounded-full bg-amber-tint text-terracotta font-semibold">${escapeHtml(s.sebep)}</span>
+                            <span class="text-warmgray">Şikayet eden: <strong class="text-charcoal">${escapeHtml(s.sikayet_eden)}</strong></span>
+                            <span class="text-warmgray/80">${escapeHtml(s.tarih || '')}</span>
+                          </div>
+                          ${s.aciklama ? `<p class="text-sm text-charcoal">${escapeHtml(s.aciklama)}</p>` : ''}
+                          <div class="bg-paper border border-softline rounded-lg px-3 py-2 text-xs text-warmgray">
+                            <strong class="text-charcoal">Şikayet edilen yorum:</strong>
+                            ${r ? `"${escapeHtml(r.yorum)}" — ${escapeHtml(r.yazar)}` : '<em>(Bu yorum zaten silinmiş)</em>'}
+                          </div>
+                        </div>
+                        ${
+                          s.durum === 'acik'
+                            ? `<div class="flex flex-wrap items-center gap-2 shrink-0">
+                                 <button type="button" data-report-delete-comment="${escapeHtml(s.id)}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-700 text-white hover:bg-red-800">Yorumu Sil &amp; Kapat</button>
+                                 <button type="button" data-report-dismiss="${escapeHtml(s.id)}" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-softline bg-white text-charcoal hover:bg-cream">Şikayeti Reddet (Yorum Kalsın)</button>
+                               </div>`
+                            : `<span class="px-2.5 py-1 rounded-full bg-sage-light text-sage text-[11px] font-semibold shrink-0">${escapeHtml(s.sonuc || 'Çözüldü')}</span>`
+                        }
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('');
+
+        // 3. Mekanlar & Taslaklar
+        document.getElementById('admin-places-list').innerHTML = state.data.mekanlar
+          .map((m) => {
+            const isPub = m.durum === 'yayinda';
+            return `
+              <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-paper/40">
+                <div class="space-y-0.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-medium text-sm text-charcoal">${escapeHtml(m.ad)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                      isPub ? 'bg-sage-light text-sage' : 'bg-amber-tint text-terracotta'
+                    }">${isPub ? 'Yayında' : 'Taslak'}</span>
+                    <span class="text-xs text-warmgray">${escapeHtml(m.kategori)} &bull; ${escapeHtml(m.fiyat_bandi)}</span>
+                  </div>
+                  <p class="text-xs text-warmgray">${escapeHtml(m.konum_notu || 'Seyrek')}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" data-toggle-status="${escapeHtml(m.id)}" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-softline bg-white text-charcoal hover:border-sage">
+                    ${isPub ? 'Taslağa Al' : 'Yayınla'}
+                  </button>
+                  <button type="button" data-edit-place="${escapeHtml(m.id)}" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-softline bg-white text-charcoal hover:border-terracotta">
+                    Düzenle
+                  </button>
+                  <button type="button" data-delete-place="${escapeHtml(m.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-red-700 hover:bg-rose-tint">
+                    Sil
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        // 4. Mekan Önerileri
+        document.getElementById('admin-suggestions-list').innerHTML =
+          state.data.mekan_onerileri.length === 0
+            ? `<div class="p-6 text-center text-sm text-warmgray">Bekleyen mekan önerisi yok.</div>`
+            : state.data.mekan_onerileri
+                .map(
+                  (s) => `
+                    <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div class="space-y-0.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="text-sm font-semibold text-charcoal">${escapeHtml(s.mekan_adi)}</span>
+                          <span class="px-2 py-0.5 rounded-full bg-cream text-warmgray text-[11px] font-medium">${escapeHtml(s.kategori)}</span>
+                          <span class="text-[11px] text-warmgray">${escapeHtml(s.tarih || '')}</span>
+                        </div>
+                        <p class="text-xs text-warmgray">${escapeHtml(s.konum_notu || '')} ${s.sebep ? '&bull; ' + escapeHtml(s.sebep) : ''}</p>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" data-convert-sug="${escapeHtml(s.id)}" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-tint text-terracotta border border-terracotta/25 hover:bg-terracotta hover:text-white transition-colors">
+                          Taslağa Dönüştür
+                        </button>
+                        <button type="button" data-delete-sug="${escapeHtml(s.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-red-700 hover:bg-rose-tint">Sil</button>
+                      </div>
+                    </div>
+                  `
+                )
+                .join('');
+
+        // 5. JSON önizleme
+        document.getElementById('json-preview-code').textContent = JSON.stringify(
+          state.data,
+          null,
+          2
+        );
+      }
+
+      /* ---------------------------------------------------------
+         MEKAN EKLE / DÜZENLE FORMU
+      --------------------------------------------------------- */
+      function openPlaceForm(placeId = null) {
+        if (!isAdmin()) return;
+        const existing = placeId ? state.data.mekanlar.find((m) => m.id === placeId) : null;
+        document.getElementById('place-form-title').textContent = existing ? 'Mekanı Düzenle' : 'Yeni Mekan Ekle';
+        document.getElementById('pf-id').value = existing ? existing.id : '';
+        document.getElementById('pf-name').value = existing ? existing.ad : '';
+        document.getElementById('pf-cat').value = existing ? existing.kategori : 'Kahve';
+        document.getElementById('pf-price').value = existing ? existing.fiyat_bandi : '₺₺';
+        document.getElementById('pf-location').value = existing ? existing.konum_notu || '' : '';
+        document.getElementById('pf-status').value = existing ? existing.durum : 'taslak';
+        document.getElementById('pf-notes').value = existing ? existing.notlar || '' : '';
+
+        ['lezzet', 'ortam', 'ders'].forEach((k) => {
+          const val = existing ? (k === 'ders' ? existing.ders_calisma : existing[k]) || 0 : 0;
+          document.getElementById(`pf-${k}`).value = val;
+          document.getElementById(`pf-${k}-val`).textContent = formatScore(val);
+        });
+
+        const activeTags = existing ? existing.etiketler || [] : [];
+        document.getElementById('pf-tags-container').innerHTML = Object.entries(TAG_META)
+          .map(
+            ([key, meta]) => `
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-softline bg-paper text-xs font-medium text-charcoal cursor-pointer">
+                <input type="checkbox" value="${key}" ${activeTags.includes(key) ? 'checked' : ''} class="pf-tag-cb accent-[#4D6B57]" />
+                <span>${escapeHtml(meta.label)}</span>
+              </label>
+            `
+          )
+          .join('');
+
+        document.getElementById('modal-place-form').classList.remove('hidden');
+      }
+
+      function renderAll() {
+        renderAuthStatusBar();
+        renderNav();
+        if (state.view === 'rehber') renderGuide();
+        if (state.view === 'admin') renderAdmin();
+      }
+
+      /* ---------------------------------------------------------
+         OLAY DİNLEYİCİLERİ
+      --------------------------------------------------------- */
+      function initEvents() {
+        document.getElementById('btn-logo').addEventListener('click', () => switchView('rehber'));
+        document.querySelectorAll('[data-nav]').forEach((btn) => {
+          btn.addEventListener('click', () => switchView(btn.dataset.nav));
+        });
+
+        // Modalları kapatma
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.getElementById(btn.dataset.closeModal).classList.add('hidden');
+          });
+        });
+
+        ['modal-detail', 'modal-auth', 'modal-report', 'modal-place-form'].forEach((id) => {
+          const el = document.getElementById(id);
+          el.addEventListener('click', (e) => {
+            if (e.target === el) el.classList.add('hidden');
+          });
+        });
+
+        document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirm);
+        document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+          if (typeof state.confirmCallback === 'function') state.confirmCallback();
+          closeConfirm();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            ['modal-confirm', 'modal-report', 'modal-auth', 'modal-place-form', 'modal-detail'].forEach((id) => {
+              document.getElementById(id).classList.add('hidden');
+            });
+          }
+        });
+
+        // Auth sekmeleri & hızlı giriş
+        document.querySelectorAll('.auth-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.authTab = btn.dataset.authTab;
+            document.getElementById('auth-error').classList.add('hidden');
+            renderAuthTabs();
+          });
+        });
+
+        document.getElementById('btn-quick-admin').addEventListener('click', () => {
+          const admin = state.data.users.find((u) => u.role === 'admin');
+          if (admin) completeLogin(admin);
+        });
+        document.getElementById('btn-quick-user').addEventListener('click', () => {
+          const u = state.data.users.find((x) => x.email === 'deniz@seyrek.test');
+          if (u) completeLogin(u);
+        });
+
+        document.getElementById('form-login').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = document.getElementById('login-email').value.trim().toLowerCase();
+          const pw = document.getElementById('login-password').value;
+          const user = state.data.users.find(
+            (u) => u.email.toLowerCase() === email && u.password === pw
+          );
+          if (!user) {
+            const errEl = document.getElementById('auth-error');
+            errEl.textContent = 'E-posta veya şifre hatalı.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          completeLogin(user);
+        });
+
+        document.getElementById('form-register').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('reg-name').value.trim();
+          const email = document.getElementById('reg-email').value.trim().toLowerCase();
+          const pw = document.getElementById('reg-password').value;
+          const errEl = document.getElementById('auth-error');
+
+          if (state.data.users.some((u) => u.email.toLowerCase() === email)) {
+            errEl.textContent = 'Bu e-posta adresi zaten kayıtlı.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          const newUser = {
+            id: uid('u'),
+            name,
+            email,
+            password: pw,
+            role: 'user' // Kayıt olan herkes yalnızca standart üye
+          };
+          state.data.users.push(newUser);
+          completeLogin(newUser);
+        });
+
+        // Filtreler
+        document.getElementById('search-input').addEventListener('input', (e) => {
+          state.filters.search = e.target.value;
+          renderGuide();
+        });
+        document.getElementById('sort-select').addEventListener('change', (e) => {
+          state.filters.sort = e.target.value;
+          renderGuide();
+        });
+        document.querySelectorAll('.cat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.filters.category = btn.dataset.cat;
+            renderGuide();
+          });
+        });
+        document.querySelectorAll('.price-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.filters.price = btn.dataset.price;
+            renderGuide();
+          });
+        });
+        document.getElementById('tag-filters-container').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-filter-tag]');
+          if (!btn) return;
+          const t = btn.dataset.filterTag;
+          if (state.filters.tags.includes(t)) {
+            state.filters.tags = state.filters.tags.filter((x) => x !== t);
+          } else {
+            state.filters.tags.push(t);
+          }
+          renderGuide();
+        });
+
+        const clearFilters = () => {
+          state.filters.search = '';
+          state.filters.category = 'Tümü';
+          state.filters.price = 'Tümü';
+          state.filters.tags = [];
+          document.getElementById('search-input').value = '';
+          renderGuide();
+        };
+        document.getElementById('btn-clear-filters').addEventListener('click', clearFilters);
+        document.getElementById('btn-empty-clear').addEventListener('click', clearFilters);
+
+        // Kart tıklama
+        document.getElementById('places-grid').addEventListener('click', (e) => {
+          const card = e.target.closest('[data-open-place]');
+          if (card) openPlaceDetail(card.dataset.openPlace);
+        });
+        document.getElementById('btn-detail-edit').addEventListener('click', () => {
+          if (!state.activePlaceId) return;
+          document.getElementById('modal-detail').classList.add('hidden');
+          openPlaceForm(state.activePlaceId);
+        });
+
+        // Mekan Öner Formu
+        document.getElementById('form-suggest-page').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.data.mekan_onerileri.unshift({
+            id: uid('o'),
+            mekan_adi: document.getElementById('sug-name').value.trim(),
+            kategori: document.getElementById('sug-cat').value,
+            konum_notu: document.getElementById('sug-loc').value.trim(),
+            sebep: document.getElementById('sug-reason').value.trim(),
+            tarih: todayISO()
+          });
+          saveData();
+          e.target.reset();
+          renderNav();
+          showToast('Teşekkürler, mekan önerin yönetici listesine eklendi.', 'success');
+          switchView('rehber');
+        });
+
+        // Şikayet formu gönderimi
+        document.getElementById('form-report').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const user = getCurrentUser();
+          if (!user) return;
+          state.data.sikayetler.unshift({
+            id: uid('s'),
+            yorum_id: document.getElementById('report-review-id').value,
+            sikayet_eden_id: user.id,
+            sikayet_eden: user.name,
+            sebep: document.getElementById('report-reason').value,
+            aciklama: document.getElementById('report-desc').value.trim(),
+            durum: 'acik',
+            tarih: todayISO()
+          });
+          saveData();
+          document.getElementById('modal-report').classList.add('hidden');
+          e.target.reset();
+          renderNav();
+          showToast('Şikayetin admin inceleme kuyruğuna iletildi.', 'info');
+        });
+
+        // Admin: Yeni mekan ekle
+        document.getElementById('btn-new-place').addEventListener('click', () => openPlaceForm(null));
+        ['lezzet', 'ortam', 'ders'].forEach((k) => {
+          const inp = document.getElementById(`pf-${k}`);
+          inp.addEventListener('input', () => {
+            document.getElementById(`pf-${k}-val`).textContent = formatScore(inp.value);
+          });
+        });
+
+        document.getElementById('form-place').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!isAdmin()) return;
+          const id = document.getElementById('pf-id').value;
+          const tags = Array.from(document.querySelectorAll('.pf-tag-cb:checked')).map((el) => el.value);
+          const payload = {
+            ad: document.getElementById('pf-name').value.trim(),
+            kategori: document.getElementById('pf-cat').value,
+            fiyat_bandi: document.getElementById('pf-price').value,
+            konum_notu: document.getElementById('pf-location').value.trim(),
+            durum: document.getElementById('pf-status').value,
+            lezzet: Number(document.getElementById('pf-lezzet').value),
+            ortam: Number(document.getElementById('pf-ortam').value),
+            ders_calisma: Number(document.getElementById('pf-ders').value),
+            etiketler: tags,
+            notlar: document.getElementById('pf-notes').value.trim()
+          };
+          if (id) {
+            const idx = state.data.mekanlar.findIndex((m) => m.id === id);
+            if (idx !== -1) state.data.mekanlar[idx] = { ...state.data.mekanlar[idx], ...payload };
+            showToast('Mekan güncellendi.', 'success');
+          } else {
+            state.data.mekanlar.unshift({ id: uid('m'), ...payload, tarih: todayISO(), ornek_mi: false });
+            showToast('Yeni mekan eklendi.', 'success');
+          }
+          saveData();
+          document.getElementById('modal-place-form').classList.add('hidden');
+          renderAll();
+        });
+
+        // Admin alt sekmeleri ve filtreler
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.adminTab = btn.dataset.adminTab;
+            renderAdmin();
+          });
+        });
+        document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.reviewFilter = btn.dataset.reviewFilter;
+            renderAdmin();
+          });
+        });
+        document.querySelectorAll('.report-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.reportFilter = btn.dataset.reportFilter;
+            renderAdmin();
+          });
+        });
+
+        // JSON araçları
+        document.getElementById('btn-copy-json').addEventListener('click', () => {
+          const ta = document.createElement('textarea');
+          ta.value = JSON.stringify(state.data, null, 2);
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('JSON panoya kopyalandı.', 'success');
+          } catch (err) {
+            showToast('Kopyalanamadı.', 'error');
+          }
+          ta.remove();
+        });
+
+        document.getElementById('btn-download-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'seyrek_veri.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('seyrek_veri.json indirildi.', 'success');
+        });
+
+        document.getElementById('btn-reset-data').addEventListener('click', () => {
+          openConfirm(
+            'Varsayılan veriye sıfırla',
+            'Tüm değişikliklerin silinecek ve başlangıç prototip verileri yüklenecek.',
+            () => {
+              const adminUserId = state.data.currentUserId;
+              state.data = getInitialData();
+              if (adminUserId === 'u_admin') state.data.currentUserId = 'u_admin';
+              saveData();
+              renderAll();
+              showToast('Varsayılan veriler yüklendi.', 'info');
+            },
+            'Sıfırla'
+          );
+        });
+
+        // Dinamik aksiyonlar (delegation)
+        document.body.addEventListener('click', (e) => {
+          // Şikayet et (misafir ise Auth aç)
+          const reportBtn = e.target.closest('[data-report-review]');
+          if (reportBtn) {
+            if (!getCurrentUser()) {
+              openAuthModal('login', state.activePlaceId);
+              return;
+            }
+            const r = state.data.yorumlar.find((y) => y.id === reportBtn.dataset.reportReview);
+            if (!r) return;
+            document.getElementById('report-review-id').value = r.id;
+            document.getElementById('report-target-preview').textContent = `"${r.yorum}" — ${r.yazar}`;
+            document.getElementById('modal-report').classList.remove('hidden');
+            return;
+          }
+
+          // Mekan içinden yorum sil
+          const delInlineBtn = e.target.closest('[data-delete-review-inline]');
+          if (delInlineBtn) {
+            const rid = delInlineBtn.dataset.deleteReviewInline;
+            openConfirm('Yorumu sil', 'Bu yorumu silmek istediğine emin misin?', () => {
+              state.data.yorumlar = state.data.yorumlar.filter((y) => y.id !== rid);
+              saveData();
+              renderAll();
+              if (state.activePlaceId) openPlaceDetail(state.activePlaceId);
+              showToast('Yorum silindi.', 'info');
+            });
+            return;
+          }
+
+          // Admin: yorum onayla / gizle / sil
+          const approveBtn = e.target.closest('[data-admin-approve-review]');
+          if (approveBtn && isAdmin()) {
+            const r = state.data.yorumlar.find((y) => y.id === approveBtn.dataset.adminApproveReview);
+            if (r) {
+              r.onaylandi = true;
+              saveData();
+              renderAll();
+              showToast('Yorum onaylandı.', 'success');
+            }
+            return;
+          }
+          const hideBtn = e.target.closest('[data-admin-hide-review]');
+          if (hideBtn && isAdmin()) {
+            const r = state.data.yorumlar.find((y) => y.id === hideBtn.dataset.adminHideReview);
+            if (r) {
+              r.onaylandi = false;
+              saveData();
+              renderAll();
+              showToast('Yorum gizlendi.', 'info');
+            }
+            return;
+          }
+          const adminDelRev = e.target.closest('[data-admin-delete-review]');
+          if (adminDelRev && isAdmin()) {
+            const rid = adminDelRev.dataset.adminDeleteReview;
+            openConfirm('Yorumu sil', 'Bu yorum kalıcı olarak silinecek.', () => {
+              state.data.yorumlar = state.data.yorumlar.filter((y) => y.id !== rid);
+              saveData();
+              renderAll();
+              showToast('Yorum silindi.', 'info');
+            });
+            return;
+          }
+
+          // Admin: şikayet çözümleme
+          const repDelBtn = e.target.closest('[data-report-delete-comment]');
+          if (repDelBtn && isAdmin()) {
+            const s = state.data.sikayetler.find((x) => x.id === repDelBtn.dataset.reportDeleteComment);
+            if (s) {
+              state.data.yorumlar = state.data.yorumlar.filter((y) => y.id !== s.yorum_id);
+              s.durum = 'cozuldu';
+              s.sonuc = 'Yorum Silindi';
+              saveData();
+              renderAll();
+              showToast('Yorum silindi ve şikayet kapatıldı.', 'success');
+            }
+            return;
+          }
+          const repDisBtn = e.target.closest('[data-report-dismiss]');
+          if (repDisBtn && isAdmin()) {
+            const s = state.data.sikayetler.find((x) => x.id === repDisBtn.dataset.reportDismiss);
+            if (s) {
+              s.durum = 'cozuldu';
+              s.sonuc = 'Reddedildi (Yorum Kaldı)';
+              saveData();
+              renderAll();
+              showToast('Şikayet reddedildi, yorum yayında kaldı.', 'info');
+            }
+            return;
+          }
+
+          // Admin: mekan düzenle / durum / sil
+          const editPlaceBtn = e.target.closest('[data-edit-place]');
+          if (editPlaceBtn && isAdmin()) {
+            openPlaceForm(editPlaceBtn.dataset.editPlace);
+            return;
+          }
+          const togglePlaceBtn = e.target.closest('[data-toggle-status]');
+          if (togglePlaceBtn && isAdmin()) {
+            const m = state.data.mekanlar.find((x) => x.id === togglePlaceBtn.dataset.toggleStatus);
+            if (m) {
+              m.durum = m.durum === 'yayinda' ? 'taslak' : 'yayinda';
+              saveData();
+              renderAll();
+              showToast(m.durum === 'yayinda' ? 'Mekan yayına alındı.' : 'Mekan taslağa alındı.', 'info');
+            }
+            return;
+          }
+          const delPlaceBtn = e.target.closest('[data-delete-place]');
+          if (delPlaceBtn && isAdmin()) {
+            const pid = delPlaceBtn.dataset.deletePlace;
+            openConfirm('Mekanı sil', 'Bu mekan ve bağlı yorumları silinecek.', () => {
+              state.data.mekanlar = state.data.mekanlar.filter((m) => m.id !== pid);
+              state.data.yorumlar = state.data.yorumlar.filter((y) => y.mekan_id !== pid);
+              saveData();
+              renderAll();
+              showToast('Mekan silindi.', 'info');
+            });
+            return;
+          }
+
+          // Admin: öneri -> taslak / sil
+          const convSugBtn = e.target.closest('[data-convert-sug]');
+          if (convSugBtn && isAdmin()) {
+            const sid = convSugBtn.dataset.convertSug;
+            const s = state.data.mekan_onerileri.find((x) => x.id === sid);
+            if (s) {
+              state.data.mekanlar.unshift({
+                id: uid('m'),
+                ad: s.mekan_adi,
+                kategori: s.kategori,
+                fiyat_bandi: '₺₺',
+                konum_notu: s.konum_notu || 'Seyrek',
+                durum: 'taslak',
+                lezzet: 0,
+                ortam: 0,
+                ders_calisma: 0,
+                etiketler: [],
+                notlar: s.sebep ? `Öneri: ${s.sebep}` : '',
+                tarih: todayISO(),
+                ornek_mi: false
+              });
+              state.data.mekan_onerileri = state.data.mekan_onerileri.filter((x) => x.id !== sid);
+              saveData();
+              renderAll();
+              showToast('Öneri taslak mekanlara dönüştürüldü.', 'success');
+            }
+            return;
+          }
+          const delSugBtn = e.target.closest('[data-delete-sug]');
+          if (delSugBtn && isAdmin()) {
+            state.data.mekan_onerileri = state.data.mekan_onerileri.filter(
+              (x) => x.id !== delSugBtn.dataset.deleteSug
+            );
+            saveData();
+            renderAll();
+            showToast('Öneri silindi.', 'info');
+          }
+        });
+      }
+
+      /* Başlat */
+      initEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
