@@ -1,20 +1,8 @@
 "use strict";
 
 /* =========================================================
-   Sabitler & Yardimcilar
+   Yapilandirma & Sabitler
    ========================================================= */
-const STORAGE_KEY = "seyrekte_ne_yenir_v2";
-
-const ETIKETLER = [
-  { slug: "wifi", ad: "Wi-Fi" },
-  { slug: "priz", ad: "Priz erişimi" },
-  { slug: "sessiz", ad: "Sessiz ortam" },
-  { slug: "ferah", ad: "Ferah" },
-  { slug: "sigarasiz", ad: "Sigarasız kapalı alan" },
-  { slug: "grup", ad: "Grup çalışmasına uygun" },
-  { slug: "dis_mekan", ad: "Dış mekan" }
-];
-
 const KATEGORI_ETIKET = {
   yemek: "Yemek",
   kahve_tatli: "Kahve & Tatlı"
@@ -32,131 +20,29 @@ const DURUM_ETIKET = {
   gizli: "Gizli"
 };
 
-function createSeedState() {
-  return {
-    currentUserId: null,
-    // Demo uyeler (gercek backend'de sifreler auth servisinde hashlenir)
-    profiller: [
-      {
-        id: "u-admin",
-        email: "admin@seyrek.test",
-        kullanici_adi: "Editör",
-        sifre_demo: "admin123",
-        rol: "admin"
-      },
-      {
-        id: "u-ayse",
-        email: "ayse@seyrek.test",
-        kullanici_adi: "Ayşe",
-        sifre_demo: "uye123",
-        rol: "user"
-      }
-    ],
-    mekanlar: [
-      {
-        id: "m-1",
-        ad: "Örnek Kahve Evi",
-        kategori: "kahve_tatli",
-        fiyat_bandi: 2,
-        konum_notu: "Seyrek Merkez (örnek kayıt)",
-        durum: "yayinda",
-        ekleyen_id: "u-admin",
-        editor_lezzet: 4,
-        editor_ortam: 5,
-        editor_ders: 4,
-        editor_notu: "Geniş masalar ve düzenli müzik seviyesiyle uzun çalışma bloklarına uygun. (Örnek veri)",
-        etiketler: ["wifi", "priz", "sessiz", "sigarasiz"],
-        olusturulma_tarihi: "2026-12-10T10:00:00Z"
-      },
-      {
-        id: "m-2",
-        ad: "Örnek Ev Yemekleri",
-        kategori: "yemek",
-        fiyat_bandi: 1,
-        konum_notu: "Kampüs Caddesi (örnek kayıt)",
-        durum: "yayinda",
-        ekleyen_id: "u-admin",
-        editor_lezzet: 5,
-        editor_ortam: 3,
-        editor_ders: 2,
-        editor_notu: "Öğle saatlerinde hızlı servis ve doyurucu porsiyonlar; ders çalışmak için pek sakin değil. (Örnek veri)",
-        etiketler: ["ferah", "sigarasiz"],
-        olusturulma_tarihi: "2026-12-14T12:30:00Z"
-      },
-      {
-        id: "m-3",
-        ad: "Örnek Tatlı & Roastery",
-        kategori: "kahve_tatli",
-        fiyat_bandi: 2,
-        konum_notu: "Seyrek Meydan civarı (örnek öneri)",
-        durum: "yakinda",
-        ekleyen_id: "u-ayse",
-        editor_lezzet: null,
-        editor_ortam: null,
-        editor_ders: null,
-        editor_notu: "",
-        etiketler: ["wifi", "dis_mekan", "grup"],
-        olusturulma_tarihi: "2026-12-26T15:00:00Z"
-      }
-    ],
-    yorumlar: [
-      {
-        id: "y-1",
-        mekan_id: "m-1",
-        kullanici_id: "u-ayse",
-        lezzet: 4,
-        ortam: 5,
-        ders_calisma: 5,
-        metin: "Arka köşede priz bol, Wi-Fi gün boyu kopmadı.",
-        onay_durumu: "onayli",
-        olusturulma_tarihi: "2026-12-18T14:20:00Z",
-        guncellenme_tarihi: null
-      },
-      {
-        id: "y-2",
-        mekan_id: "m-2",
-        kullanici_id: "u-ayse",
-        lezzet: 5,
-        ortam: 3,
-        ders_calisma: 1,
-        metin: "Yemekler sıcak ve lezzetliydi, sınav dönemi için fazla kalabalık.",
-        onay_durumu: "beklemede",
-        olusturulma_tarihi: "2026-12-25T13:10:00Z",
-        guncellenme_tarihi: null
-      },
-      {
-        id: "y-3",
-        mekan_id: "m-3",
-        kullanici_id: "u-ayse",
-        lezzet: 4,
-        ortam: 4,
-        ders_calisma: 3,
-        metin: "Tatlılar tazeydi, akşamüstü biraz hareketli oluyor.",
-        onay_durumu: "onayli",
-        olusturulma_tarihi: "2026-12-26T15:01:00Z",
-        guncellenme_tarihi: null
-      }
-    ],
-    yorum_oylari: [
-      { yorum_id: "y-1", kullanici_id: "u-admin", oy: 1 }
-    ],
-    favoriler: [
-      { kullanici_id: "u-ayse", mekan_id: "m-1" }
-    ],
-    sikayetler: [
-      {
-        id: "s-1",
-        yorum_id: "y-1",
-        sikayet_eden_id: "u-admin",
-        neden: "Örnek şikayet kaydı: test amaçlı incelenebilir.",
-        durum: "beklemede",
-        olusturulma_tarihi: "2026-12-26T18:00:00Z"
-      }
-    ]
-  };
-}
+const FALLBACK_ETIKETLER = [
+  { id: 1, slug: "wifi", ad: "Wi-Fi" },
+  { id: 2, slug: "priz", ad: "Priz erişimi" },
+  { id: 3, slug: "sessiz", ad: "Sessiz ortam" },
+  { id: 4, slug: "ferah", ad: "Ferah" },
+  { id: 5, slug: "sigarasiz", ad: "Sigarasız kapalı alan" },
+  { id: 6, slug: "grup", ad: "Grup çalışmasına uygun" },
+  { id: 7, slug: "dis_mekan", ad: "Dış mekan" }
+];
 
-let state = loadState();
+let db = null;
+let currentProfile = null;
+let nameMap = new Map();
+
+const state = {
+  etiketler: [...FALLBACK_ETIKETLER],
+  mekanlar: [],
+  yorumlar: [],
+  yorum_oylari: [],
+  favoriler: [],
+  sikayetler: []
+};
+
 let activeTab = "rehber";
 let activeVenueId = null;
 let editingReviewId = null;
@@ -172,21 +58,9 @@ const filters = {
   etiketler: new Set()
 };
 
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createSeedState();
-    const parsed = JSON.parse(raw);
-    return parsed && Array.isArray(parsed.mekanlar) ? parsed : createSeedState();
-  } catch {
-    return createSeedState();
-  }
-}
-
-function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-}
-
+/* =========================================================
+   Yardimci Fonksiyonlar
+   ========================================================= */
 function escapeHtml(value) {
   return String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -204,35 +78,31 @@ function normalizeText(text) {
   return String(text || "").trim().toLocaleLowerCase("tr-TR");
 }
 
-function generateId(prefix) {
-  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-}
-
 function getCurrentUser() {
-  return state.profiller.find((u) => u.id === state.currentUserId) || null;
+  return currentProfile;
 }
 
 function isAdmin() {
-  const user = getCurrentUser();
-  return Boolean(user && user.rol === "admin");
+  return Boolean(currentProfile && currentProfile.rol === "admin");
 }
 
 function getUserName(userId) {
-  return state.profiller.find((u) => u.id === userId)?.kullanici_adi || "Anonim";
+  if (currentProfile && currentProfile.id === userId) return currentProfile.kullanici_adi;
+  return nameMap.get(userId) || "Üye";
 }
 
 function getTagLabel(slug) {
-  return ETIKETLER.find((t) => t.slug === slug)?.ad || slug;
+  return state.etiketler.find((t) => t.slug === slug)?.ad || slug;
 }
 
 function isFavorite(mekanId) {
-  const user = getCurrentUser();
-  if (!user) return false;
-  return state.favoriler.some((f) => f.kullanici_id === user.id && f.mekan_id === mekanId);
+  if (!currentProfile) return false;
+  return state.favoriler.some(
+    (f) => f.kullanici_id === currentProfile.id && f.mekan_id === mekanId
+  );
 }
 
 function getVoteStats(yorumId) {
-  const user = getCurrentUser();
   let likes = 0;
   let dislikes = 0;
   let myVote = 0;
@@ -241,13 +111,15 @@ function getVoteStats(yorumId) {
     if (v.yorum_id !== yorumId) continue;
     if (v.oy === 1) likes += 1;
     if (v.oy === -1) dislikes += 1;
-    if (user && v.kullanici_id === user.id) myVote = v.oy;
+    if (currentProfile && v.kullanici_id === currentProfile.id) myVote = v.oy;
   }
   return { likes, dislikes, myVote };
 }
 
 function getCommunityAvg(mekanId) {
-  const rows = state.yorumlar.filter((y) => y.mekan_id === mekanId && y.onay_durumu !== "reddedildi");
+  const rows = state.yorumlar.filter(
+    (y) => y.mekan_id === mekanId && y.onay_durumu !== "reddedildi"
+  );
   if (rows.length === 0) return null;
   const sum = rows.reduce(
     (acc, r) => ({
@@ -270,7 +142,128 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+}
+
+async function withBusy(btn, fn) {
+  if (btn) btn.disabled = true;
+  try {
+    await fn();
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function translateAuthError(error) {
+  const msg = String(error?.message || "").toLowerCase();
+  if (msg.includes("invalid login credentials")) return "E-posta veya şifre hatalı.";
+  if (msg.includes("email not confirmed")) return "Giriş yapmadan önce e-postanı doğrulamalısın.";
+  if (msg.includes("already registered")) return "Bu e-posta adresiyle zaten kayıtlı bir hesap var.";
+  if (msg.includes("password should be")) return "Şifre en az 6 karakter olmalı.";
+  return error?.message || "Beklenmeyen bir hata oluştu.";
+}
+
+/* =========================================================
+   Veri Cekme (Supabase)
+   ========================================================= */
+async function loadProfile(userId) {
+  if (!userId) {
+    currentProfile = null;
+    return;
+  }
+  const { data, error } = await db
+    .from("profiller")
+    .select("id, email, kullanici_adi, rol")
+    .eq("id", userId)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Profil okunamadi:", error);
+    currentProfile = null;
+    return;
+  }
+  currentProfile = data;
+}
+
+async function loadAllData() {
+  if (!db) return;
+
+  const [tagRes, venueRes, vtRes, revRes, voteRes] = await Promise.all([
+    db.from("etiketler").select("id, slug, ad").order("id"),
+    db.from("mekanlar").select("*").order("olusturulma_tarihi", { ascending: false }),
+    db.from("mekan_etiketleri").select("mekan_id, etiket_id"),
+    db.from("yorumlar").select("*").order("olusturulma_tarihi", { ascending: false }),
+    db.from("yorum_oylari").select("yorum_id, kullanici_id, oy")
+  ]);
+
+  if (tagRes.error || venueRes.error || vtRes.error || revRes.error || voteRes.error) {
+    const firstErr = tagRes.error || venueRes.error || vtRes.error || revRes.error || voteRes.error;
+    console.error("Veri yukleme hatasi:", firstErr);
+    showToast("Veriler alınırken bir hata oluştu.");
+    return;
+  }
+
+  state.etiketler = tagRes.data?.length ? tagRes.data : [...FALLBACK_ETIKETLER];
+  const tagById = new Map(state.etiketler.map((t) => [t.id, t.slug]));
+  const tagsByVenue = new Map();
+
+  for (const row of vtRes.data || []) {
+    const slug = tagById.get(row.etiket_id);
+    if (!slug) continue;
+    if (!tagsByVenue.has(row.mekan_id)) tagsByVenue.set(row.mekan_id, []);
+    tagsByVenue.get(row.mekan_id).push(slug);
+  }
+
+  state.mekanlar = (venueRes.data || []).map((m) => ({
+    ...m,
+    etiketler: tagsByVenue.get(m.id) || []
+  }));
+  state.yorumlar = revRes.data || [];
+  state.yorum_oylari = voteRes.data || [];
+
+  if (currentProfile) {
+    const favRes = await db
+      .from("favoriler")
+      .select("kullanici_id, mekan_id")
+      .eq("kullanici_id", currentProfile.id);
+    state.favoriler = favRes.error ? [] : favRes.data || [];
+  } else {
+    state.favoriler = [];
+  }
+
+  if (isAdmin()) {
+    const repRes = await db
+      .from("sikayetler")
+      .select("*")
+      .order("olusturulma_tarihi", { ascending: false });
+    state.sikayetler = repRes.error ? [] : repRes.data || [];
+  } else {
+    state.sikayetler = [];
+  }
+
+  // Gorunen adlari e-posta sizdirmadan RPC uzerinden topla
+  const ids = new Set();
+  for (const m of state.mekanlar) if (m.ekleyen_id) ids.add(m.ekleyen_id);
+  for (const y of state.yorumlar) if (y.kullanici_id) ids.add(y.kullanici_id);
+  for (const s of state.sikayetler) if (s.sikayet_eden_id) ids.add(s.sikayet_eden_id);
+
+  nameMap = new Map();
+  if (ids.size > 0) {
+    const namesRes = await db.rpc("kullanici_adlari_getir", { p_ids: Array.from(ids) });
+    if (!namesRes.error && namesRes.data) {
+      for (const row of namesRes.data) {
+        nameMap.set(row.id, row.kullanici_adi);
+      }
+    }
+  }
+}
+
+async function syncAndRender() {
+  const { data } = await db.auth.getSession();
+  const userId = data?.session?.user?.id || null;
+  await loadProfile(userId);
+  await loadAllData();
+  render();
 }
 
 /* =========================================================
@@ -314,9 +307,7 @@ function switchAuthMode(mode) {
 function renderHeader() {
   const area = document.getElementById("authArea");
   const user = getCurrentUser();
-  const adminBtn = document.getElementById("adminTabBtn");
-
-  adminBtn.classList.toggle("hidden", !isAdmin());
+  document.getElementById("adminTabBtn").classList.toggle("hidden", !isAdmin());
 
   if (!user) {
     area.innerHTML = `
@@ -335,11 +326,12 @@ function renderHeader() {
       </span>
       <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn">Çıkış</button>
     `;
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      state.currentUserId = null;
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await db.auth.signOut();
+      currentProfile = null;
       filters.favOnly = false;
-      saveState();
-      if (activeTab === "admin") activeTab = "rehber";
+      activeTab = "rehber";
+      await loadAllData();
       showToast("Çıkış yapıldı.");
       render();
     });
@@ -357,23 +349,29 @@ function renderTabs() {
 
 function renderTagFilters() {
   const wrap = document.getElementById("tagFilterWrap");
-  wrap.innerHTML = ETIKETLER.map((t) => {
-    const active = filters.etiketler.has(t.slug) ? "active" : "";
-    return `<button type="button" class="chip tag-chip ${active}" data-tag="${escapeHtml(t.slug)}">${escapeHtml(t.ad)}</button>`;
-  }).join("");
+  wrap.innerHTML = state.etiketler
+    .map((t) => {
+      const active = filters.etiketler.has(t.slug) ? "active" : "";
+      return `<button type="button" class="chip tag-chip ${active}" data-tag="${escapeHtml(t.slug)}">${escapeHtml(t.ad)}</button>`;
+    })
+    .join("");
 }
 
 function renderSuggestTagCheckboxes() {
   const wrap = document.getElementById("sugTagsWrap");
-  if (wrap.children.length > 0) return;
-  wrap.innerHTML = ETIKETLER.map(
-    (t) => `
-      <label class="checkbox-card">
-        <input type="checkbox" name="sugTags" value="${escapeHtml(t.slug)}" />
-        <span>${escapeHtml(t.ad)}</span>
-      </label>
-    `
-  ).join("");
+  const prevChecked = new Set(
+    Array.from(wrap.querySelectorAll('input[name="sugTags"]:checked')).map((i) => i.value)
+  );
+  wrap.innerHTML = state.etiketler
+    .map(
+      (t) => `
+        <label class="checkbox-card">
+          <input type="checkbox" name="sugTags" value="${escapeHtml(t.slug)}" ${prevChecked.has(t.slug) ? "checked" : ""} />
+          <span>${escapeHtml(t.ad)}</span>
+        </label>
+      `
+    )
+    .join("");
 }
 
 function scoreBarHtml(label, value, extraClass = "") {
@@ -481,9 +479,7 @@ function renderVenueCard(m) {
 
 function renderRehber() {
   renderTagFilters();
-
-  const favBtn = document.getElementById("favOnlyBtn");
-  favBtn.classList.toggle("active", filters.favOnly);
+  document.getElementById("favOnlyBtn").classList.toggle("active", filters.favOnly);
 
   const published = state.mekanlar.filter((m) => m.durum === "yayinda" && venueMatchesFilters(m));
   const upcoming = state.mekanlar.filter((m) => m.durum === "yakinda" && venueMatchesFilters(m));
@@ -528,10 +524,12 @@ function renderVenueModal(mekanId) {
     ? state.yorumlar.find((y) => y.id === editingReviewId)
     : null;
 
-  const tagsHtml = ETIKETLER.map((t) => {
-    const has = m.etiketler.includes(t.slug);
-    return `<span class="tag-mini">${has ? "✓ " : "— "}${escapeHtml(t.ad)}</span>`;
-  }).join("");
+  const tagsHtml = state.etiketler
+    .map((t) => {
+      const has = m.etiketler.includes(t.slug);
+      return `<span class="tag-mini">${has ? "✓ " : "— "}${escapeHtml(t.ad)}</span>`;
+    })
+    .join("");
 
   const reviewsHtml = visibleReviews.length
     ? visibleReviews
@@ -546,7 +544,7 @@ function renderVenueModal(mekanId) {
                 <div>
                   ${y.onay_durumu === "beklemede" ? '<span class="badge badge-pending">Onay bekliyor</span>' : ""}
                   ${y.onay_durumu === "reddedildi" ? '<span class="badge badge-upcoming">Reddedildi</span>' : ""}
-                  <span class="muted small">${escapeHtml(y.olusturulma_tarihi.slice(0, 10))}${y.guncellenme_tarihi ? " · güncellendi" : ""}</span>
+                  <span class="muted small">${escapeHtml(String(y.olusturulma_tarihi).slice(0, 10))}${y.guncellenme_tarihi ? " · güncellendi" : ""}</span>
                 </div>
               </div>
               <div class="review-scores">
@@ -665,21 +663,15 @@ function renderVenueModal(mekanId) {
     ${formHtml}
   `;
 
-  const modalLoginBtn = document.getElementById("modalLoginBtn");
-  if (modalLoginBtn) {
-    modalLoginBtn.addEventListener("click", () => {
-      switchAuthMode("login");
-      openModal("authModal");
-    });
-  }
+  document.getElementById("modalLoginBtn")?.addEventListener("click", () => {
+    switchAuthMode("login");
+    openModal("authModal");
+  });
 
-  const cancelEditBtn = document.getElementById("cancelEditBtn");
-  if (cancelEditBtn) {
-    cancelEditBtn.addEventListener("click", () => {
-      editingReviewId = null;
-      renderVenueModal(m.id);
-    });
-  }
+  document.getElementById("cancelEditBtn")?.addEventListener("click", () => {
+    editingReviewId = null;
+    renderVenueModal(m.id);
+  });
 
   bindRangeOutputs([
     ["revLezzet", "revLezzetOut"],
@@ -820,64 +812,113 @@ function render() {
 }
 
 /* =========================================================
-   Islem Fonksiyonlari
+   Veritabani Yazma Islemleri
    ========================================================= */
-function toggleFavorite(mekanId) {
-  const user = getCurrentUser();
-  if (!user) {
+async function toggleFavorite(mekanId) {
+  if (!currentProfile) {
     showToast("Favorilere eklemek için giriş yapmalısın.");
     switchAuthMode("login");
     openModal("authModal");
     return;
   }
-  const idx = state.favoriler.findIndex(
-    (f) => f.kullanici_id === user.id && f.mekan_id === mekanId
+
+  const existing = state.favoriler.some(
+    (f) => f.kullanici_id === currentProfile.id && f.mekan_id === mekanId
   );
-  if (idx >= 0) {
-    state.favoriler.splice(idx, 1);
+
+  const { error } = existing
+    ? await db
+        .from("favoriler")
+        .delete()
+        .eq("kullanici_id", currentProfile.id)
+        .eq("mekan_id", mekanId)
+    : await db
+        .from("favoriler")
+        .insert({ kullanici_id: currentProfile.id, mekan_id: mekanId });
+
+  if (error) {
+    console.error("Favori hatasi:", error);
+    showToast("Favori güncellenemedi.");
+    return;
+  }
+
+  if (existing) {
+    state.favoriler = state.favoriler.filter(
+      (f) => !(f.kullanici_id === currentProfile.id && f.mekan_id === mekanId)
+    );
     showToast("Favorilerden çıkarıldı.");
   } else {
-    state.favoriler.push({ kullanici_id: user.id, mekan_id: mekanId });
+    state.favoriler.push({ kullanici_id: currentProfile.id, mekan_id: mekanId });
     showToast("Favorilere eklendi.");
   }
-  saveState();
   render();
 }
 
-function toggleVote(yorumId, oyValue) {
-  const user = getCurrentUser();
-  if (!user) {
+async function toggleVote(yorumId, oyValue) {
+  if (!currentProfile) {
     showToast("Beğenmek veya beğenmemek için giriş yapmalısın.");
     switchAuthMode("login");
     openModal("authModal");
     return;
   }
-  const idx = state.yorum_oylari.findIndex(
-    (v) => v.yorum_id === yorumId && v.kullanici_id === user.id
+
+  const existing = state.yorum_oylari.find(
+    (v) => v.yorum_id === yorumId && v.kullanici_id === currentProfile.id
   );
-  if (idx >= 0) {
-    if (state.yorum_oylari[idx].oy === oyValue) {
-      state.yorum_oylari.splice(idx, 1);
-    } else {
-      state.yorum_oylari[idx].oy = oyValue;
-    }
-  } else {
-    state.yorum_oylari.push({ yorum_id: yorumId, kullanici_id: user.id, oy: oyValue });
+
+  const { error } =
+    existing && existing.oy === oyValue
+      ? await db
+          .from("yorum_oylari")
+          .delete()
+          .eq("yorum_id", yorumId)
+          .eq("kullanici_id", currentProfile.id)
+      : await db
+          .from("yorum_oylari")
+          .upsert(
+            { yorum_id: yorumId, kullanici_id: currentProfile.id, oy: oyValue },
+            { onConflict: "yorum_id,kullanici_id" }
+          );
+
+  if (error) {
+    console.error("Oy hatasi:", error);
+    showToast("Oy kaydedilemedi.");
+    return;
   }
-  saveState();
+
+  if (existing && existing.oy === oyValue) {
+    state.yorum_oylari = state.yorum_oylari.filter(
+      (v) => !(v.yorum_id === yorumId && v.kullanici_id === currentProfile.id)
+    );
+  } else if (existing) {
+    existing.oy = oyValue;
+  } else {
+    state.yorum_oylari.push({
+      yorum_id: yorumId,
+      kullanici_id: currentProfile.id,
+      oy: oyValue
+    });
+  }
   renderVenueModal(activeVenueId);
 }
 
-function deleteReviewCascade(yorumId) {
-  state.yorumlar = state.yorumlar.filter((y) => y.id !== yorumId);
-  state.yorum_oylari = state.yorum_oylari.filter((v) => v.yorum_id !== yorumId);
-  state.sikayetler = state.sikayetler.filter((s) => s.yorum_id !== yorumId);
+async function deleteReview(yorumId) {
+  const { error } = await db.from("yorumlar").delete().eq("id", yorumId);
+  if (error) {
+    console.error("Yorum silme hatasi:", error);
+    showToast("Yorum silinemedi.");
+    return;
+  }
+  if (editingReviewId === yorumId) editingReviewId = null;
+  await loadAllData();
+  showToast("Yorum silindi.");
+  render();
 }
 
 /* =========================================================
    Event Listeners
    ========================================================= */
-document.addEventListener("click", (e) => {
+document.addEventListener("click", async (e) => {
   const closeBtn = e.target.closest("[data-close-modal]");
   if (closeBtn) {
     closeModal(closeBtn.dataset.closeModal);
@@ -919,7 +960,7 @@ document.addEventListener("click", (e) => {
   const favBtn = e.target.closest("[data-fav-toggle]");
   if (favBtn) {
     e.stopPropagation();
-    toggleFavorite(favBtn.dataset.favToggle);
+    await withBusy(favBtn, () => toggleFavorite(favBtn.dataset.favToggle));
     return;
   }
 
@@ -934,7 +975,9 @@ document.addEventListener("click", (e) => {
 
   const voteBtn = e.target.closest("[data-vote]");
   if (voteBtn) {
-    toggleVote(voteBtn.dataset.reviewId, Number(voteBtn.dataset.vote));
+    await withBusy(voteBtn, () =>
+      toggleVote(voteBtn.dataset.reviewId, Number(voteBtn.dataset.vote))
+    );
     return;
   }
 
@@ -949,17 +992,13 @@ document.addEventListener("click", (e) => {
   const delRevBtn = e.target.closest("[data-delete-review]");
   if (delRevBtn) {
     if (!confirm("Bu yorumu silmek istiyor musun?")) return;
-    deleteReviewCascade(delRevBtn.dataset.deleteReview);
-    if (editingReviewId === delRevBtn.dataset.deleteReview) editingReviewId = null;
-    saveState();
-    showToast("Yorum silindi.");
-    render();
+    await withBusy(delRevBtn, () => deleteReview(delRevBtn.dataset.deleteReview));
     return;
   }
 
   const reportBtn = e.target.closest("[data-report-review]");
   if (reportBtn) {
-    if (!getCurrentUser()) {
+    if (!currentProfile) {
       switchAuthMode("login");
       openModal("authModal");
       return;
@@ -969,46 +1008,65 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  // Admin islemleri
   if (isAdmin()) {
     const approveBtn = e.target.closest("[data-admin-approve]");
     if (approveBtn) {
-      const rev = state.yorumlar.find((y) => y.id === approveBtn.dataset.adminApprove);
-      if (rev) rev.onay_durumu = "onayli";
-      saveState();
-      showToast("Yorum onaylandı.");
-      render();
+      await withBusy(approveBtn, async () => {
+        const { error } = await db
+          .from("yorumlar")
+          .update({ onay_durumu: "onayli" })
+          .eq("id", approveBtn.dataset.adminApprove);
+        if (error) {
+          showToast("Onaylama başarısız.");
+          return;
+        }
+        await loadAllData();
+        showToast("Yorum onaylandı.");
+        render();
+      });
       return;
     }
 
     const rejectBtn = e.target.closest("[data-admin-reject]");
     if (rejectBtn) {
-      const rev = state.yorumlar.find((y) => y.id === rejectBtn.dataset.adminReject);
-      if (rev) rev.onay_durumu = "reddedildi";
-      saveState();
-      showToast("Yorum reddedildi.");
-      render();
+      await withBusy(rejectBtn, async () => {
+        const { error } = await db
+          .from("yorumlar")
+          .update({ onay_durumu: "reddedildi" })
+          .eq("id", rejectBtn.dataset.adminReject);
+        if (error) {
+          showToast("Reddetme başarısız.");
+          return;
+        }
+        await loadAllData();
+        showToast("Yorum reddedildi.");
+        render();
+      });
       return;
     }
 
     const adminDelBtn = e.target.closest("[data-admin-delete-review]");
     if (adminDelBtn) {
       if (!confirm("Yorum ve bağlı şikayet/oylar silinecek. Onaylıyor musun?")) return;
-      deleteReviewCascade(adminDelBtn.dataset.adminDeleteReview);
-      saveState();
-      showToast("Yorum kaldırıldı.");
-      render();
+      await withBusy(adminDelBtn, () => deleteReview(adminDelBtn.dataset.adminDeleteReview));
       return;
     }
 
     const reportStatusBtn = e.target.closest("[data-report-status]");
     if (reportStatusBtn) {
-      const rep = state.sikayetler.find((s) => s.id === reportStatusBtn.dataset.reportId);
-      if (rep) rep.durum = reportStatusBtn.dataset.reportStatus;
-      saveState();
-      showToast("Şikayet durumu güncellendi.");
-      render();
-      return;
+      await withBusy(reportStatusBtn, async () => {
+        const { error } = await db
+          .from("sikayetler")
+          .update({ durum: reportStatusBtn.dataset.reportStatus })
+          .eq("id", reportStatusBtn.dataset.reportId);
+        if (error) {
+          showToast("Şikayet güncellenemedi.");
+          return;
+        }
+        await loadAllData();
+        showToast("Şikayet durumu güncellendi.");
+        render();
+      });
     }
   }
 });
@@ -1034,7 +1092,7 @@ document.getElementById("priceFilter").addEventListener("change", (e) => {
 });
 
 document.getElementById("favOnlyBtn").addEventListener("click", () => {
-  if (!getCurrentUser()) {
+  if (!currentProfile) {
     showToast("Favorilerini görmek için giriş yapmalısın.");
     switchAuthMode("login");
     openModal("authModal");
@@ -1050,91 +1108,81 @@ document.getElementById("gateLoginBtn").addEventListener("click", () => {
 });
 
 // Giris
-document.getElementById("loginForm").addEventListener("submit", (e) => {
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const submitBtn = e.target.querySelector('button[type="submit"]');
   const email = normalizeEmail(document.getElementById("loginEmail").value);
-  const pass = document.getElementById("loginPass").value;
+  const password = document.getElementById("loginPass").value;
   const errEl = document.getElementById("loginError");
 
-  const user = state.profiller.find((u) => normalizeEmail(u.email) === email);
-  if (!user || user.sifre_demo !== pass) {
-    errEl.textContent = "E-posta veya şifre hatalı.";
-    errEl.classList.remove("hidden");
-    return;
-  }
-
-  errEl.classList.add("hidden");
-  state.currentUserId = user.id;
-  saveState();
-  closeModal("authModal");
-  e.target.reset();
-  showToast(`Hoş geldin, ${user.kullanici_adi}!`);
-  render();
-});
-
-document.getElementById("demoAdminBtn").addEventListener("click", () => {
-  state.currentUserId = "u-admin";
-  saveState();
-  closeModal("authModal");
-  showToast("Admin hesabıyla giriş yapıldı.");
-  render();
-});
-
-document.getElementById("demoUserBtn").addEventListener("click", () => {
-  state.currentUserId = "u-ayse";
-  saveState();
-  closeModal("authModal");
-  showToast("Örnek üye hesabıyla giriş yapıldı.");
-  render();
+  await withBusy(submitBtn, async () => {
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
+    if (error) {
+      errEl.textContent = translateAuthError(error);
+      errEl.classList.remove("hidden");
+      return;
+    }
+    errEl.classList.add("hidden");
+    await loadProfile(data.user.id);
+    await loadAllData();
+    closeModal("authModal");
+    e.target.reset();
+    showToast(`Hoş geldin, ${currentProfile?.kullanici_adi || "Üye"}!`);
+    render();
+  });
 });
 
 // Kayit (Kural 5: ayni maille tek hesap)
-document.getElementById("registerForm").addEventListener("submit", (e) => {
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const submitBtn = e.target.querySelector('button[type="submit"]');
   const name = document.getElementById("regName").value.trim();
   const email = normalizeEmail(document.getElementById("regEmail").value);
-  const pass = document.getElementById("regPass").value;
+  const password = document.getElementById("regPass").value;
   const errEl = document.getElementById("regError");
 
-  if (state.profiller.some((u) => normalizeEmail(u.email) === email)) {
-    errEl.textContent = "Bu e-posta adresiyle zaten kayıtlı bir hesap var.";
-    errEl.classList.remove("hidden");
-    return;
-  }
+  await withBusy(submitBtn, async () => {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: { data: { kullanici_adi: name } }
+    });
 
-  const newUser = {
-    id: generateId("u"),
-    email,
-    kullanici_adi: name,
-    sifre_demo: pass,
-    rol: "user"
-  };
+    if (error) {
+      errEl.textContent = translateAuthError(error);
+      errEl.classList.remove("hidden");
+      return;
+    }
 
-  state.profiller.push(newUser);
-  state.currentUserId = newUser.id;
-  saveState();
-  closeModal("authModal");
-  e.target.reset();
-  errEl.classList.add("hidden");
-  showToast("Hesabın oluşturuldu.");
-  render();
+    // E-posta dogrulama acikken Supabase mevcut mail icin identities: [] donebilir
+    if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      errEl.textContent = "Bu e-posta adresiyle zaten kayıtlı bir hesap var.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    errEl.classList.add("hidden");
+    e.target.reset();
+    closeModal("authModal");
+
+    if (data.session) {
+      await loadProfile(data.user.id);
+      await loadAllData();
+      showToast("Hesabın oluşturuldu.");
+      render();
+    } else {
+      showToast("Doğrulama bağlantısı e-posta adresine gönderildi.");
+    }
+  });
 });
 
-// Mekan Oner (Kural 1, 2, 3, 4)
-document.getElementById("suggestForm").addEventListener("submit", (e) => {
+// Mekan Oner (Kural 1, 2, 3, 4 - atomik RPC)
+document.getElementById("suggestForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const user = getCurrentUser();
+  const submitBtn = e.target.querySelector('button[type="submit"]');
   const errEl = document.getElementById("sugError");
-  if (!user) {
+  if (!currentProfile) {
     errEl.textContent = "Misafir ziyaretçiler mekan öneremez.";
-    errEl.classList.remove("hidden");
-    return;
-  }
-
-  const ad = document.getElementById("sugName").value.trim();
-  const duplicate = state.mekanlar.some((m) => normalizeText(m.ad) === normalizeText(ad));
-  if (duplicate) {
-    errEl.textContent = "Bu isimde bir mekan zaten sistemde bulunuyor.";
     errEl.classList.remove("hidden");
     return;
   }
@@ -1143,62 +1191,46 @@ document.getElementById("suggestForm").addEventListener("submit", (e) => {
     document.querySelectorAll('input[name="sugTags"]:checked')
   ).map((inp) => inp.value);
 
-  const kategori = document.getElementById("sugCategory").value;
-  const fiyat = Number(document.getElementById("sugPrice").value);
-  const konum = document.getElementById("sugLocation").value.trim();
-  const lezzet = Number(document.getElementById("sugLezzet").value);
-  const ortam = Number(document.getElementById("sugOrtam").value);
-  const ders = Number(document.getElementById("sugDers").value);
-  const note = document.getElementById("sugNote").value.trim();
+  await withBusy(submitBtn, async () => {
+    const { error } = await db.rpc("mekan_oner", {
+      p_ad: document.getElementById("sugName").value.trim(),
+      p_kategori: document.getElementById("sugCategory").value,
+      p_fiyat_bandi: Number(document.getElementById("sugPrice").value),
+      p_konum_notu: document.getElementById("sugLocation").value.trim(),
+      p_lezzet: Number(document.getElementById("sugLezzet").value),
+      p_ortam: Number(document.getElementById("sugOrtam").value),
+      p_ders: Number(document.getElementById("sugDers").value),
+      p_metin: document.getElementById("sugNote").value.trim(),
+      p_etiket_sluglari: seciliEtiketler
+    });
 
-  const yeniMekanId = generateId("m");
-  state.mekanlar.push({
-    id: yeniMekanId,
-    ad,
-    kategori,
-    fiyat_bandi: fiyat,
-    konum_notu: konum || "Seyrek",
-    durum: "yakinda",
-    ekleyen_id: user.id,
-    editor_lezzet: null,
-    editor_ortam: null,
-    editor_ders: null,
-    editor_notu: "",
-    etiketler: seciliEtiketler,
-    olusturulma_tarihi: new Date().toISOString()
+    if (error) {
+      errEl.textContent =
+        error.code === "23505"
+          ? "Bu isimde bir mekan zaten sistemde bulunuyor."
+          : error.message || "Öneri kaydedilemedi.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    errEl.classList.add("hidden");
+    e.target.reset();
+    document.getElementById("sugLezzetOut").textContent = "4";
+    document.getElementById("sugOrtamOut").textContent = "4";
+    document.getElementById("sugDersOut").textContent = "3";
+    activeTab = "rehber";
+    await loadAllData();
+    showToast("Mekan önerisi Yakında İncelenecekler bölümüne eklendi.");
+    render();
   });
-
-  // Ilk puan/yorum kaydi ayni kullanicinin bu mekana 1 yorum hakkina islenir
-  state.yorumlar.push({
-    id: generateId("y"),
-    mekan_id: yeniMekanId,
-    kullanici_id: user.id,
-    lezzet,
-    ortam,
-    ders_calisma: ders,
-    metin: note || null,
-    onay_durumu: user.rol === "admin" ? "onayli" : "beklemede",
-    olusturulma_tarihi: new Date().toISOString(),
-    guncellenme_tarihi: null
-  });
-
-  errEl.classList.add("hidden");
-  e.target.reset();
-  document.getElementById("sugLezzetOut").textContent = "4";
-  document.getElementById("sugOrtamOut").textContent = "4";
-  document.getElementById("sugDersOut").textContent = "3";
-  saveState();
-  activeTab = "rehber";
-  showToast("Mekan önerisi Yakında İncelenecekler bölümüne eklendi.");
-  render();
 });
 
-// Yorum Ekle / Guncelle (Kural 6)
-document.addEventListener("submit", (e) => {
+// Yorum Ekle / Guncelle (Kural 6) & Admin Mekan Duzenleme
+document.addEventListener("submit", async (e) => {
   if (e.target.id === "reviewForm") {
     e.preventDefault();
-    const user = getCurrentUser();
-    if (!user || !activeVenueId) return;
+    if (!currentProfile || !activeVenueId) return;
+    const submitBtn = e.target.querySelector('button[type="submit"]');
 
     const payload = {
       mekan_id: activeVenueId,
@@ -1209,20 +1241,32 @@ document.addEventListener("submit", (e) => {
     };
 
     const existing = state.yorumlar.find(
-      (y) => y.mekan_id === activeVenueId && y.kullanici_id === user.id
+      (y) => y.mekan_id === activeVenueId && y.kullanici_id === currentProfile.id
     );
 
     if (editingReviewId && existing && existing.id === editingReviewId) {
-      existing.lezzet = payload.lezzet;
-      existing.ortam = payload.ortam;
-      existing.ders_calisma = payload.ders_calisma;
-      existing.metin = payload.metin;
-      existing.guncellenme_tarihi = new Date().toISOString();
-      existing.onay_durumu = user.rol === "admin" ? "onayli" : "beklemede";
-      editingReviewId = null;
-      saveState();
-      showToast(user.rol === "admin" ? "Yorum güncellendi." : "Güncelleme onaya gönderildi.");
-      render();
+      await withBusy(submitBtn, async () => {
+        const { error } = await db
+          .from("yorumlar")
+          .update({
+            lezzet: payload.lezzet,
+            ortam: payload.ortam,
+            ders_calisma: payload.ders_calisma,
+            metin: payload.metin,
+            guncellenme_tarihi: new Date().toISOString(),
+            onay_durumu: isAdmin() ? "onayli" : "beklemede"
+          })
+          .eq("id", editingReviewId);
+
+        if (error) {
+          showToast("Yorum güncellenemedi.");
+          return;
+        }
+        editingReviewId = null;
+        await loadAllData();
+        showToast(isAdmin() ? "Yorum güncellendi." : "Güncelleme onaya gönderildi.");
+        render();
+      });
       return;
     }
 
@@ -1232,29 +1276,37 @@ document.addEventListener("submit", (e) => {
       return;
     }
 
-    state.yorumlar.push({
-      id: generateId("y"),
-      mekan_id: payload.mekan_id,
-      kullanici_id: user.id,
-      lezzet: payload.lezzet,
-      ortam: payload.ortam,
-      ders_calisma: payload.ders_calisma,
-      metin: payload.metin,
-      onay_durumu: user.rol === "admin" ? "onayli" : "beklemede",
-      olusturulma_tarihi: new Date().toISOString(),
-      guncellenme_tarihi: null
+    await withBusy(submitBtn, async () => {
+      const { error } = await db.from("yorumlar").insert({
+        mekan_id: payload.mekan_id,
+        kullanici_id: currentProfile.id,
+        lezzet: payload.lezzet,
+        ortam: payload.ortam,
+        ders_calisma: payload.ders_calisma,
+        metin: payload.metin,
+        onay_durumu: isAdmin() ? "onayli" : "beklemede"
+      });
+
+      if (error) {
+        if (error.code === "23505") {
+          pendingReviewPayload = payload;
+          openModal("dupReviewModal");
+          return;
+        }
+        showToast("Yorum gönderilemedi.");
+        return;
+      }
+
+      await loadAllData();
+      showToast(isAdmin() ? "Yorum yayınlandı." : "Yorum onay sırasına alındı.");
+      render();
     });
-    saveState();
-    showToast(user.rol === "admin" ? "Yorum yayınlandı." : "Yorum onay sırasına alındı.");
-    render();
     return;
   }
 
-  // Admin mekan guncelleme
   if (e.target.dataset.venueEdit && isAdmin()) {
     e.preventDefault();
-    const m = state.mekanlar.find((x) => x.id === e.target.dataset.venueEdit);
-    if (!m) return;
+    const submitBtn = e.target.querySelector('button[type="submit"]');
     const fd = new FormData(e.target);
     const nextDurum = fd.get("durum");
     const l = fd.get("editor_lezzet");
@@ -1266,63 +1318,85 @@ document.addEventListener("submit", (e) => {
       return;
     }
 
-    m.durum = nextDurum;
-    m.fiyat_bandi = Number(fd.get("fiyat_bandi"));
-    m.editor_lezzet = l ? Number(l) : null;
-    m.editor_ortam = o ? Number(o) : null;
-    m.editor_ders = d ? Number(d) : null;
-    m.editor_notu = String(fd.get("editor_notu") || "").trim();
+    await withBusy(submitBtn, async () => {
+      const { error } = await db
+        .from("mekanlar")
+        .update({
+          durum: nextDurum,
+          fiyat_bandi: Number(fd.get("fiyat_bandi")),
+          editor_lezzet: l ? Number(l) : null,
+          editor_ortam: o ? Number(o) : null,
+          editor_ders: d ? Number(d) : null,
+          editor_notu: String(fd.get("editor_notu") || "").trim() || null
+        })
+        .eq("id", e.target.dataset.venueEdit);
 
-    saveState();
-    showToast("Mekan güncellendi.");
-    render();
+      if (error) {
+        showToast("Mekan güncellenemedi.");
+        return;
+      }
+      await loadAllData();
+      showToast("Mekan güncellendi.");
+      render();
+    });
   }
 });
 
 // 2. yorum uyari modali aksiyonlari
-document.getElementById("dupUpdateBtn").addEventListener("click", () => {
-  const user = getCurrentUser();
-  if (!user || !pendingReviewPayload) return;
+document.getElementById("dupUpdateBtn").addEventListener("click", async (e) => {
+  if (!currentProfile || !pendingReviewPayload) return;
   const existing = state.yorumlar.find(
-    (y) => y.mekan_id === pendingReviewPayload.mekan_id && y.kullanici_id === user.id
+    (y) =>
+      y.mekan_id === pendingReviewPayload.mekan_id &&
+      y.kullanici_id === currentProfile.id
   );
-  if (existing) {
-    existing.lezzet = pendingReviewPayload.lezzet;
-    existing.ortam = pendingReviewPayload.ortam;
-    existing.ders_calisma = pendingReviewPayload.ders_calisma;
-    existing.metin = pendingReviewPayload.metin;
-    existing.guncellenme_tarihi = new Date().toISOString();
-    existing.onay_durumu = user.rol === "admin" ? "onayli" : "beklemede";
-    saveState();
+  if (!existing) return;
+
+  await withBusy(e.currentTarget, async () => {
+    const { error } = await db
+      .from("yorumlar")
+      .update({
+        lezzet: pendingReviewPayload.lezzet,
+        ortam: pendingReviewPayload.ortam,
+        ders_calisma: pendingReviewPayload.ders_calisma,
+        metin: pendingReviewPayload.metin,
+        guncellenme_tarihi: new Date().toISOString(),
+        onay_durumu: isAdmin() ? "onayli" : "beklemede"
+      })
+      .eq("id", existing.id);
+
+    if (error) {
+      showToast("Yorum güncellenemedi.");
+      return;
+    }
+    closeModal("dupReviewModal");
+    await loadAllData();
     showToast("Mevcut yorumun güncellendi.");
-  }
-  closeModal("dupReviewModal");
-  render();
+    render();
+  });
 });
 
-document.getElementById("dupReplaceBtn").addEventListener("click", () => {
-  const user = getCurrentUser();
-  if (!user || !pendingReviewPayload) return;
-  const existing = state.yorumlar.find(
-    (y) => y.mekan_id === pendingReviewPayload.mekan_id && y.kullanici_id === user.id
-  );
-  if (existing) deleteReviewCascade(existing.id);
-  state.yorumlar.push({
-    id: generateId("y"),
-    mekan_id: pendingReviewPayload.mekan_id,
-    kullanici_id: user.id,
-    lezzet: pendingReviewPayload.lezzet,
-    ortam: pendingReviewPayload.ortam,
-    ders_calisma: pendingReviewPayload.ders_calisma,
-    metin: pendingReviewPayload.metin,
-    onay_durumu: user.rol === "admin" ? "onayli" : "beklemede",
-    olusturulma_tarihi: new Date().toISOString(),
-    guncellenme_tarihi: null
+document.getElementById("dupReplaceBtn").addEventListener("click", async (e) => {
+  if (!currentProfile || !pendingReviewPayload) return;
+
+  await withBusy(e.currentTarget, async () => {
+    const { error } = await db.rpc("yorum_degistir", {
+      p_mekan_id: pendingReviewPayload.mekan_id,
+      p_lezzet: pendingReviewPayload.lezzet,
+      p_ortam: pendingReviewPayload.ortam,
+      p_ders: pendingReviewPayload.ders_calisma,
+      p_metin: pendingReviewPayload.metin
+    });
+
+    if (error) {
+      showToast("Yorum değiştirilemedi.");
+      return;
+    }
+    closeModal("dupReviewModal");
+    await loadAllData();
+    showToast("Eski yorum silindi, yeni yorum gönderildi.");
+    render();
   });
-  saveState();
-  closeModal("dupReviewModal");
-  showToast("Eski yorum silindi, yeni yorum gönderildi.");
-  render();
 });
 
 document.getElementById("dupCancelBtn").addEventListener("click", () => {
@@ -1330,37 +1404,36 @@ document.getElementById("dupCancelBtn").addEventListener("click", () => {
 });
 
 // Sikayet gonderme
-document.getElementById("reportForm").addEventListener("submit", (e) => {
+document.getElementById("reportForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const user = getCurrentUser();
+  const submitBtn = e.target.querySelector('button[type="submit"]');
   const errEl = document.getElementById("reportError");
-  if (!user || !reportingReviewId) return;
+  if (!currentProfile || !reportingReviewId) return;
 
-  const already = state.sikayetler.some(
-    (s) => s.yorum_id === reportingReviewId && s.sikayet_eden_id === user.id
-  );
-  if (already) {
-    errEl.textContent = "Bu yorumu daha önce zaten şikayet ettin.";
-    errEl.classList.remove("hidden");
-    return;
-  }
+  await withBusy(submitBtn, async () => {
+    const { error } = await db.from("sikayetler").insert({
+      yorum_id: reportingReviewId,
+      sikayet_eden_id: currentProfile.id,
+      neden: document.getElementById("reportReason").value.trim()
+    });
 
-  state.sikayetler.push({
-    id: generateId("s"),
-    yorum_id: reportingReviewId,
-    sikayet_eden_id: user.id,
-    neden: document.getElementById("reportReason").value.trim(),
-    durum: "beklemede",
-    olusturulma_tarihi: new Date().toISOString()
+    if (error) {
+      errEl.textContent =
+        error.code === "23505"
+          ? "Bu yorumu daha önce zaten şikayet ettin."
+          : "Şikayet gönderilemedi.";
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    closeModal("reportModal");
+    await loadAllData();
+    showToast("Şikayetin admin kuyruğuna iletildi.");
+    render();
   });
-
-  saveState();
-  closeModal("reportModal");
-  showToast("Şikayetin admin kuyruğuna iletildi.");
-  render();
 });
 
-// Admin disari aktarma ve sifirlama
+// Admin disari aktarma ve verileri yenileme
 document.getElementById("adminExportBtn").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -1371,19 +1444,60 @@ document.getElementById("adminExportBtn").addEventListener("click", () => {
   URL.revokeObjectURL(url);
 });
 
-document.getElementById("adminResetBtn").addEventListener("click", () => {
-  if (!confirm("Tüm demo veriler sıfırlanıp başlangıç haline dönecek. Emin misin?")) return;
-  localStorage.removeItem(STORAGE_KEY);
-  state = createSeedState();
-  saveState();
-  showToast("Demo veriler sıfırlandı.");
-  render();
-});
+const refreshBtn = document.getElementById("adminResetBtn");
+if (refreshBtn) {
+  refreshBtn.textContent = "Verileri Yenile";
+  refreshBtn.classList.remove("btn-danger");
+  refreshBtn.classList.add("btn-secondary");
+  refreshBtn.addEventListener("click", async () => {
+    await withBusy(refreshBtn, async () => {
+      await loadAllData();
+      showToast("Veriler veritabanından yenilendi.");
+      render();
+    });
+  });
+}
 
-// Baslangic
-bindRangeOutputs([
-  ["sugLezzet", "sugLezzetOut"],
-  ["sugOrtam", "sugOrtamOut"],
-  ["sugDers", "sugDersOut"]
-]);
-render();
+/* =========================================================
+   Baslangic
+   ========================================================= */
+async function init() {
+  bindRangeOutputs([
+    ["sugLezzet", "sugLezzetOut"],
+    ["sugOrtam", "sugOrtamOut"],
+    ["sugDers", "sugDersOut"]
+  ]);
+
+  const cfg = window.APP_CONFIG;
+  if (
+    !cfg ||
+    !cfg.SUPABASE_URL ||
+    !cfg.SUPABASE_ANON_KEY ||
+    cfg.SUPABASE_URL.includes("BURAYA_") ||
+    cfg.SUPABASE_ANON_KEY.includes("BURAYA_")
+  ) {
+    renderHeader();
+    renderTabs();
+    document.getElementById("publishedGrid").innerHTML =
+      `<div class="empty-state">Önce <code>js/config.js</code> içine Supabase Project URL ve anon anahtarını gir.</div>`;
+    return;
+  }
+
+  db = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+
+  await syncAndRender();
+
+  db.auth.onAuthStateChange((event, session) => {
+    if (event === "INITIAL_SESSION") return;
+    if (event === "SIGNED_OUT" || event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+      // Auth lock cakismasini onlemek icin bir sonraki tick'te yukle
+      setTimeout(async () => {
+        await loadProfile(session?.user?.id || null);
+        await loadAllData();
+        render();
+      }, 0);
+    }
+  });
+}
+
+init();
